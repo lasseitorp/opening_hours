@@ -3,7 +3,7 @@
 A Drupal module for managing and displaying business opening hours. Configure a default weekly schedule, define date-range schedules for seasonal periods, and set single-day overrides. Place the results on your site using three configurable blocks.
 
 **Package:** Emotion  
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Drupal compatibility:** ^8.8 || ^9 || ^10 || ^11
 
 ## Features
@@ -42,22 +42,22 @@ The `OpeningHoursService::getHoursForDate()` method implements this logic and is
 
 Navigate to **Configuration → Content → Opening Hours** (`/admin/config/content/opening_hours/regular`).
 
-| Tab | Path | Description |
-| --- | --- | --- |
-| **Default** | `/admin/config/content/opening_hours/regular` | Set the default weekly opening hours. |
-| **Schedules** | `/admin/config/content/opening_hours/schedules` | Manage date-range schedules with custom weekly hours. |
-| **Overrides** | `/admin/config/content/opening_hours/exceptional` | Add, edit, or remove single-date exceptional hours. |
-| **Settings** | `/admin/config/content/opening_hours/settings` | Configure time picker range and granularity. |
+| Tab           | Path                                              | Description                                           |
+| ------------- | ------------------------------------------------- | ----------------------------------------------------- |
+| **Default**   | `/admin/config/content/opening_hours/regular`     | Set the default weekly opening hours.                 |
+| **Schedules** | `/admin/config/content/opening_hours/schedules`   | Manage date-range schedules with custom weekly hours. |
+| **Overrides** | `/admin/config/content/opening_hours/exceptional` | Add, edit, or remove single-date exceptional hours.   |
+| **Settings**  | `/admin/config/content/opening_hours/settings`    | Configure time picker range and granularity.          |
 
 ## Blocks
 
 Place blocks via **Structure → Block layout** (`/admin/structure/block`).
 
-| Block | Plugin ID | Description |
-| --- | --- | --- |
-| **Regular opening hours** | `regular_block` | Displays the default weekly schedule. |
-| **Opening hours today** | `today_block` | Displays today's resolved hours (exceptional → schedule → default). |
-| **Exceptional opening hours** | `exceptional_block` | Lists upcoming exceptional dates from today onward. |
+| Block                         | Plugin ID           | Description                                                         |
+| ----------------------------- | ------------------- | ------------------------------------------------------------------- |
+| **Regular opening hours**     | `regular_block`     | Displays the default weekly schedule.                               |
+| **Opening hours today**       | `today_block`       | Displays today's resolved hours (exceptional → schedule → default). |
+| **Exceptional opening hours** | `exceptional_block` | Lists upcoming exceptional dates from today onward.                 |
 
 ### Block configuration options
 
@@ -75,10 +75,10 @@ The **Regular opening hours** block additionally supports:
 
 ## Permissions
 
-| Permission | Description |
-| --- | --- |
+| Permission                 | Description                                                   |
+| -------------------------- | ------------------------------------------------------------- |
 | `administer opening hours` | Access configuration pages and manage all opening hours data. |
-| `view opening hours` | View opening hours (for future access-control use). |
+| `view opening hours`       | View opening hours (for future access-control use).           |
 
 ## Developer reference
 
@@ -107,20 +107,20 @@ Blocks use appropriate cache tags (`config:opening_hours.settings`, `opening_hou
 
 ### Theme hooks
 
-| Theme hook | Template |
-| --- | --- |
-| `opening_hours_regular_block` | `templates/opening-hours-regular-block.html.twig` |
-| `opening_hours_today_block` | `templates/opening-hours-today-block.html.twig` |
+| Theme hook                        | Template                                              |
+| --------------------------------- | ----------------------------------------------------- |
+| `opening_hours_regular_block`     | `templates/opening-hours-regular-block.html.twig`     |
+| `opening_hours_today_block`       | `templates/opening-hours-today-block.html.twig`       |
 | `opening_hours_exceptional_block` | `templates/opening-hours-exceptional-block.html.twig` |
 
 Override these templates in your theme to customize markup. Base styles are provided via the `opening_hours/opening_hours_base_styles` library (`css/opening-hours.css`).
 
 ### Database schema
 
-| Table | Purpose |
-| --- | --- |
-| `opening_hours_exceptional` | Single-date overrides with optional alias. |
-| `opening_hours_schedule` | Date-range schedules with label and weight. |
+| Table                        | Purpose                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| `opening_hours_exceptional`  | Single-date overrides with optional alias.                              |
+| `opening_hours_schedule`     | Date-range schedules with label and weight.                             |
 | `opening_hours_schedule_day` | Per-weekday hours for each schedule (day index 0 = Monday, 6 = Sunday). |
 
 ### Configuration
@@ -131,12 +131,12 @@ Default settings are stored in `opening_hours.settings` (exportable via Configur
 
 Throughout the module, weekdays are indexed as:
 
-| Index | Day |
-| --- | --- |
-| 0 | Monday |
-| 1 | Tuesday |
-| 2 | Wednesday |
-| 3 | Thursday |
-| 4 | Friday |
-| 5 | Saturday |
-| 6 | Sunday |
+| Index | Day       |
+| ----- | --------- |
+| 0     | Monday    |
+| 1     | Tuesday   |
+| 2     | Wednesday |
+| 3     | Thursday  |
+| 4     | Friday    |
+| 5     | Saturday  |
+| 6     | Sunday    |

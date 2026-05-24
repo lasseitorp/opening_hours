@@ -137,21 +137,36 @@ class ExceptionalOpeningHoursForm extends FormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
-    // Save or update db.
-    $addform = $form_state->getValue('addform', []);
-    $time = $addform['time'] ?? [];
-    $date = $addform['date'] ?? '';
+    // Form values are flat (no #tree on the fieldset/container), so read
+    // each key directly from the top-level form state.
+    $date   = $form_state->getValue('date', '');
+    $opens  = $form_state->getValue('opens', '11:00');
+    $closes = $form_state->getValue('closes', '23:00');
+    $closed = (int) $form_state->getValue('closed', 0);
+    $alias  = $form_state->getValue('alias', '');
+
+    if (empty($date)) {
+      return;
+    }
+
     $database = \Drupal::database();
-    $query = $database->merge('opening_hours_exceptional')
+    $database->merge('opening_hours_exceptional')
       ->key(['date' => $date])
       ->insertFields([
-        'date' => $date,
-        'opens' => $time['opens'] ?? '11:00',
-        'closes' => $time['closes'] ?? '23:00',
-        'closed' => $time['closed'] ?? 0,
-        'alias' => $addform['alias'] ?? '',
-      ]);
-    $query->execute();
+        'date'   => $date,
+        'opens'  => $opens,
+        'closes' => $closes,
+        'closed' => $closed,
+        'alias'  => $alias,
+      ])
+      ->updateFields([
+        'opens'  => $opens,
+        'closes' => $closes,
+        'closed' => $closed,
+        'alias'  => $alias,
+      ])
+      ->execute();
+
     Cache::invalidateTags(['opening_hours_exceptional']);
   }
 

@@ -29,6 +29,6 @@
   color: var(--opening-hours-color-warning);
 }
 
-.container-inline .form-item--closed label::after {
+.container-inline .form-item[class*="-closed"] label::after {
   content: "";
 }

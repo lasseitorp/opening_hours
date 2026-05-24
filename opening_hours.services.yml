@@ -12,7 +12,7 @@ services:
       - "@router.no_access_checks"
     tags:
       - { name: event_subscriber }
-  opening_hours.cache_context.day:
+  cache_context.day:
     class: Drupal\opening_hours\Cache\DayContext
     tags:
-      - { name: cache.context_provider, context_id: day }
+      - { name: cache.context }

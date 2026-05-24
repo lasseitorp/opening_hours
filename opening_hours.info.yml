@@ -4,4 +4,4 @@ description: "Creates blocks with opening hours by week or day or exceptional."
 core_version_requirement: ^8.8.0 || ^9 || ^10 || ^11
 package: "Emotion"
 configure: opening_hours.regular
-version: 1.0.0
+version: 1.0.1
