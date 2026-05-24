@@ -102,7 +102,6 @@ class TodayBlock extends BlockBase implements ContainerFactoryPluginInterface {
       ],
       '#cache' => [
         'max-age' => $this->openingHoursService->getMaxAgeUntilStartOfNextDay(),
-        'contexts' => ['day'],
         'tags' => [
           'config:opening_hours.settings',
           'opening_hours_exceptional',

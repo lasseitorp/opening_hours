@@ -149,6 +149,18 @@ class OpeningHoursService {
   }
 
   /**
+   * Returns the number of seconds until midnight (start of next day).
+   *
+   * Used to set a cache max-age so today-specific blocks expire at day rollover.
+   *
+   * @return int
+   *   Seconds remaining until midnight.
+   */
+  public function getMaxAgeUntilStartOfNextDay(): int {
+    return strtotime('tomorrow midnight') - time();
+  }
+
+  /**
    * Returns the active schedule (batch) for a date, if any.
    *
    * When multiple schedules cover the date, the one with highest weight wins;
