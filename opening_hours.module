@@ -1,0 +1,45 @@
+<?php
+
+/**
+ * @file
+ * Contains opening_hours.module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function opening_hours_theme() {
+  return [
+    'exceptional_block' => [
+      'variables' => [
+        'items' => NULL,
+        'group' => NULL,
+        'colon' => NULL,
+        'spacer' => NULL,
+        'hide_closing_time' => NULL,
+        'message' => NULL
+      ],
+      'render element' => 'children',
+    ],
+    'today_block' => [
+      'variables' => [
+        'opening_time' => NULL,
+        'closing_time' => NULL,
+        'hide_closing_time' => NULL,
+        'closed' => NULL
+      ],
+      'render element' => 'children',
+    ],
+    'regular_block' => [
+      'variables' => [
+        'items' => NULL,
+        'group' => NULL,
+        'colon' => NULL,
+        'spacer' => NULL,
+        'hide_closing_time' => NULL,
+        'message' => NULL
+      ],
+      'render element' => 'children',
+    ],
+  ];
+}

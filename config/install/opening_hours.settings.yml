@@ -1,0 +1,29 @@
+settings:
+  day0:
+    day-0-opens: "11:00"
+    day-0-closes: "23:00"
+    day-0-closed: FALSE
+  day1:
+    day-1-opens: "11:00"
+    day-1-closes: "23:00"
+    day-1-closed: FALSE
+  day2:
+    day-2-opens: "11:00"
+    day-2-closes: "23:00"
+    day-2-closed: FALSE
+  day3:
+    day-3-opens: "11:00"
+    day-3-closes: "23:00"
+    day-3-closed: FALSE
+  day4:
+    day-4-opens: "11:00"
+    day-4-closes: "23:00"
+    day-4-closed: FALSE
+  day5:
+    day-5-opens: "11:00"
+    day-5-closes: "23:00"
+    day-5-closed: FALSE
+  day6:
+    day-6-opens: "11:00"
+    day-6-closes: "23:00"
+    day-6-closed: FALSE

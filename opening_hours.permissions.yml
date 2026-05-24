@@ -1,0 +1,6 @@
+view opening hours:
+  title: "View opening hours"
+administer opening hours:
+  title: "Allows a user to configure opening hours settings"
+  description: "Administer opening hours configuration pages."
+  restrict access: TRUE

@@ -1,0 +1,30 @@
+:root {
+  --opening-hours-color-warning: #e0ac00;
+}
+.opening-hours__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opening-hours__list--flex .opening-hours__list-item {
+  display: flex;
+}
+
+.opening-hours__item--spacer {
+  flex: 1;
+  border-bottom: 1px dotted;
+}
+
+/* Schedules overview: warning color only on start/end date cells when overlapping. */
+.schedule-overview-table td:has(.schedule-overlap-dates) {
+  color: var(--opening-hours-color-warning);
+}
+
+.schedule-overview-table tr:hover td:has(.schedule-overlap-dates) {
+  color: var(--opening-hours-color-warning);
+}
+
+.container-inline .form-item--closed label::after {
+  content: '';
+}

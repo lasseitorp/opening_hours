@@ -1,0 +1,12 @@
+opening_hours.regular:
+  title: "Default"
+  route_name: opening_hours.regular
+  base_route: opening_hours.regular
+opening_hours.schedules:
+  title: "Schedules"
+  route_name: opening_hours.schedules
+  base_route: opening_hours.regular
+opening_hours.exceptional:
+  title: "Overrides"
+  route_name: opening_hours.exceptional
+  base_route: opening_hours.regular

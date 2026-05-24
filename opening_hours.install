@@ -1,0 +1,176 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the Opening Hours module.
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function opening_hours_schema() {
+  $schema['opening_hours_exceptional'] = [
+    'description' => 'Stores exceptional opening hours',
+    'fields' => [
+      'id' => [
+        'description' => 'ID of the exceptional opening hour item',
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'date' => [
+        'type' => 'varchar',
+        'length' => 60,
+        'not null' => TRUE,
+        'description' => "Date formatted as YYMMDD",
+      ],
+      'opens' => [
+        'type' => 'varchar',
+        'length' => 60,
+        'not null' => TRUE,
+        'description' => "Time for opening",
+      ],
+      'closes' => [
+        'type' => 'varchar',
+        'length' => 60,
+        'not null' => TRUE,
+        'description' => "Time for closing",
+      ],
+      'closed' => [
+        'type' => 'int',
+        'size' => 'small',
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => "Closed (0 = open, 1 = closed).",
+      ],
+      'alias' => [
+        'type' => 'varchar',
+        'length' => 60,
+        'description' => 'Stores an alias for this date',
+      ],
+    ],
+    'primary key' => ['id'],
+    'unique keys' => [
+      'date' => ['date'],
+    ],
+    'indexes' => [
+      'opening_hour_date' => ['date'],
+    ],
+
+  ];
+
+  $schema['opening_hours_schedule'] = [
+    'description' => 'Stores date-range schedules (batches) with optional label.',
+    'fields' => [
+      'id' => [
+        'description' => 'Primary key.',
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'label' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+        'description' => 'Optional label (e.g. Easter 2026).',
+      ],
+      'start_date' => [
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+        'description' => 'First day of the schedule range (Y-m-d).',
+      ],
+      'end_date' => [
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+        'description' => 'Last day of the schedule range (Y-m-d).',
+      ],
+      'weight' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Weight for ordering; higher wins when ranges overlap.',
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'schedule_dates' => ['start_date', 'end_date'],
+    ],
+  ];
+
+  $schema['opening_hours_schedule_day'] = [
+    'description' => 'Stores per-weekday opening hours for each schedule.',
+    'fields' => [
+      'schedule_id' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'description' => 'Reference to opening_hours_schedule.id',
+      ],
+      'day_index' => [
+        'type' => 'int',
+        'size' => 'small',
+        'not null' => TRUE,
+        'description' => 'Weekday index 0=Monday, 6=Sunday.',
+      ],
+      'opens' => [
+        'type' => 'varchar',
+        'length' => 60,
+        'not null' => TRUE,
+        'description' => 'Opening time.',
+      ],
+      'closes' => [
+        'type' => 'varchar',
+        'length' => 60,
+        'not null' => TRUE,
+        'description' => 'Closing time.',
+      ],
+      'closed' => [
+        'type' => 'int',
+        'size' => 'small',
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Closed (0 = open, 1 = closed).',
+      ],
+    ],
+    'primary key' => ['schedule_id', 'day_index'],
+    'foreign keys' => [
+      'schedule' => [
+        'table' => 'opening_hours_schedule',
+        'columns' => ['schedule_id' => 'id'],
+      ],
+    ],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Change 'closed' column from varchar to int for consistency.
+ */
+function opening_hours_update_9001() {
+  $schema = \Drupal::database()->schema();
+  $field_spec = [
+    'type' => 'int',
+    'size' => 'small',
+    'not null' => TRUE,
+    'default' => 0,
+    'description' => "Closed (0 = open, 1 = closed).",
+  ];
+  $schema->changeField('opening_hours_exceptional', 'closed', 'closed', $field_spec);
+}
+
+/**
+ * Add opening_hours_schedule and opening_hours_schedule_day tables.
+ */
+function opening_hours_update_9002() {
+  $schema = \Drupal::database()->schema();
+  $schema_definitions = opening_hours_schema();
+  if (!$schema->tableExists('opening_hours_schedule')) {
+    $schema->createTable('opening_hours_schedule', $schema_definitions['opening_hours_schedule']);
+  }
+  if (!$schema->tableExists('opening_hours_schedule_day')) {
+    $schema->createTable('opening_hours_schedule_day', $schema_definitions['opening_hours_schedule_day']);
+  }
+}

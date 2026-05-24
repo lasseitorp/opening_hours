@@ -1,0 +1,5 @@
+opening_hours_base_styles:
+  version: 1.x
+  css:
+    theme:
+      css/opening-hours.css: {}

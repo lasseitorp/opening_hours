@@ -1,0 +1,274 @@
+# Copyright (c) 2025 Opening Hours module
+# This file is distributed under the same license as the Opening Hours module.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Opening Hours\n"
+"POT-Creation-Date: 2025-01-01 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Swedish <https://www.drupal.org/project/i18n>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Routing and menu
+msgid "Opening Hours"
+msgstr "Öppettider"
+
+msgid "Exceptional opening hours"
+msgstr "Särskilda öppettider"
+
+msgid "Schedules"
+msgstr "Schema"
+
+msgid "Edit schedule"
+msgstr "Redigera schema"
+
+msgid "Default"
+msgstr "Förval"
+
+msgid "Overrides"
+msgstr "Överskridanden"
+
+msgid "Administer the opening hours."
+msgstr "Administrera öppettider."
+
+msgid "View opening hours"
+msgstr "Visa öppettider"
+
+msgid "Allows a user to configure opening hours settings"
+msgstr "Tillåter användaren att konfigurera öppettider"
+
+msgid "Administer opening hours configuration pages."
+msgstr "Administrera öppettiders konfigurationssidor."
+
+# Block plugin labels
+msgid "Regular opening hours"
+msgstr "Ordinarie öppettider"
+
+msgid "Opening hours today"
+msgstr "Dagens öppettider"
+
+# Block configuration
+msgid "Hide the closing times?"
+msgstr "Dölj stängningstiderna?"
+
+msgid "Group adjacent days with same opening hours?"
+msgstr "Gruppera intilliggande dagar med samma öppettider?"
+
+msgid "Display full day names?"
+msgstr "Visa fullständiga dagars namn?"
+
+msgid "Add space between weekday and time?"
+msgstr "Lägg till mellanrum mellan veckodag och tid?"
+
+msgid "Add colon after weekday?"
+msgstr "Lägg till ett kolon efter veckodag?"
+
+msgid "Message"
+msgstr "Meddelande"
+
+msgid "Enter a short message to go with the regular opening hours."
+msgstr "Ange ett kort meddelande till de ordinarie öppettiderna."
+
+msgid "Enter a short message to go with the exceptional opening hours."
+msgstr "Ange ett kort meddelande till de särskilda öppettiderna."
+
+# Today block
+msgid "Today's opening hours"
+msgstr "Dagens öppettider"
+
+# RegularOpeningHoursForm
+msgid "Regular open hours"
+msgstr "Ordinarie öppettider"
+
+msgid "Enter the regular open hours"
+msgstr "Ange de ordinarie öppettiderna"
+
+# Day names (long)
+msgid "Monday"
+msgstr "Måndag"
+
+msgid "Tuesday"
+msgstr "Tisdag"
+
+msgid "Wednesday"
+msgstr "Onsdag"
+
+msgid "Thursday"
+msgstr "Torsdag"
+
+msgid "Friday"
+msgstr "Fredag"
+
+msgid "Saturday"
+msgstr "Lördag"
+
+msgid "Sunday"
+msgstr "Söndag"
+
+# Day names (short)
+msgid "Mon"
+msgstr "Mån"
+
+msgid "Tue"
+msgstr "Tis"
+
+msgid "Wed"
+msgstr "Ons"
+
+msgid "Thu"
+msgstr "Tor"
+
+msgid "Fri"
+msgstr "Fre"
+
+msgid "Sat"
+msgstr "Lör"
+
+msgid "Sun"
+msgstr "Sön"
+
+# Common form labels
+msgid "Opens"
+msgstr "Öppnar"
+
+msgid "Closes"
+msgstr "Stänger"
+
+msgctxt "Opening hours"
+msgid "Closed"
+msgstr "Stängt"
+
+# ExceptionalOpeningHoursForm
+msgid "Add an exceptional date"
+msgstr "Lägg till ett överskridande datum"
+
+msgid "Datum"
+msgstr "Datum"
+
+msgid "Alias"
+msgstr "Alias"
+
+msgid "An alias for this date, e.g \"Christmas Day\""
+msgstr "Ett alias för detta datum, t.ex. \"Juldagen\""
+
+msgid "Save"
+msgstr "Spara"
+
+# ExceptionalOpeningHoursOverviewForm
+msgid "Date"
+msgstr "Datum"
+
+msgid "No future exceptional dates found"
+msgstr "Inga framtida överskridande datum hittades"
+
+msgid "Delete"
+msgstr "Ta bort"
+
+# ScheduleOpeningHoursForm
+msgid "Schedule details"
+msgstr "Schemauppgifter"
+
+msgid "Define the date range for this schedule. Exceptional dates within this range will still override these hours."
+msgstr "Ange datumintervallet för detta schema. Särskilda datum inom intervallet överskrider fortfarande dessa tider."
+
+msgid "Label (optional)"
+msgstr "Etikett (valfritt)"
+
+msgid "e.g. Easter 2026"
+msgstr "t.ex. Påsk 2026"
+
+msgid "Start date"
+msgstr "Startdatum"
+
+msgid "End date"
+msgstr "Slutdatum"
+
+msgid "Opening hours for this schedule"
+msgstr "Öppettider för detta schema"
+
+msgid "Set the weekly opening hours that apply during the date range above."
+msgstr "Ange veckoöppettiderna som gäller under datumintervallet ovan."
+
+msgid "Copy from default hours"
+msgstr "Kopiera från standardtider"
+
+msgid "Save schedule"
+msgstr "Spara schema"
+
+msgid "Add schedule"
+msgstr "Lägg till schema"
+
+msgid "End date must be on or after start date."
+msgstr "Slutdatum måste vara på eller efter startdatum."
+
+msgid "This date range overlaps with another schedule. When ranges overlap, the schedule with the higher weight is used."
+msgstr "Detta datumintervall överlappar ett annat schema. Vid överlappning används schemat med högre vikt."
+
+msgid "Schedule has been updated."
+msgstr "Schemat har uppdaterats."
+
+msgid "Schedule has been added."
+msgstr "Schemat har lagts till."
+
+# ScheduleOpeningHoursOverviewForm
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Upcoming"
+msgstr "Kommande"
+
+msgid "Past"
+msgstr "Passerad"
+
+msgid "Label"
+msgstr "Etikett"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Edit"
+msgstr "Redigera"
+
+msgid "—"
+msgstr "—"
+
+msgid "This date range overlaps another schedule. When ranges overlap, the schedule with the higher weight is used."
+msgstr "Detta datumintervall överlappar ett annat schema. Vid överlappning används schemat med högre vikt."
+
+msgid "No schedules yet. Add one below."
+msgstr "Ingen schemaläggning ännu. Lägg till ett nedan."
+
+msgid "Delete selected"
+msgstr "Ta bort valda"
+
+msgid "Selected schedules have been deleted."
+msgstr "Valda scheman har tagits bort."
+
+# Templates - today-block
+msgctxt "Opening hours"
+msgid "Today we are closed"
+msgstr "Idag har vi stängt"
+
+msgctxt "Opening hours"
+msgid "Open today from"
+msgstr "Öppet idag från"
+
+msgctxt "Opening hours"
+msgid "Open today"
+msgstr "Öppet idag"
+
+# Help topic
+msgid "Creates blocks with opening hours by week or day or by Exceptional opening hours."
+msgstr "Skapar block med öppettider per vecka eller dag eller med särskilda öppettider."
+
+# Module info (opening_hours.info.yml)
+msgid "Creates blocks with opening hours by week or day or exceptional."
+msgstr "Skapar block med öppettider per vecka eller dag eller särskilda."
+
+# Config schema (used in config UI)
+msgid "Opening hours settings"
+msgstr "Inställningar för öppettider"

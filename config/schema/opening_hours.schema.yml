@@ -1,0 +1,130 @@
+# Schema for the configuration files of the Opening hours module.
+
+# Schema for one day's opening hours. Each day uses day-N-opens, day-N-closes, day-N-closed.
+opening_hours.day0_settings:
+  type: mapping
+  label: "Monday"
+  mapping:
+    day-0-opens:
+      type: string
+      label: "Opens"
+    day-0-closes:
+      type: string
+      label: "Closes"
+    day-0-closed:
+      type: boolean
+      label: "Closed"
+
+opening_hours.day1_settings:
+  type: mapping
+  label: "Tuesday"
+  mapping:
+    day-1-opens:
+      type: string
+      label: "Opens"
+    day-1-closes:
+      type: string
+      label: "Closes"
+    day-1-closed:
+      type: boolean
+      label: "Closed"
+
+opening_hours.day2_settings:
+  type: mapping
+  label: "Wednesday"
+  mapping:
+    day-2-opens:
+      type: string
+      label: "Opens"
+    day-2-closes:
+      type: string
+      label: "Closes"
+    day-2-closed:
+      type: boolean
+      label: "Closed"
+
+opening_hours.day3_settings:
+  type: mapping
+  label: "Thursday"
+  mapping:
+    day-3-opens:
+      type: string
+      label: "Opens"
+    day-3-closes:
+      type: string
+      label: "Closes"
+    day-3-closed:
+      type: boolean
+      label: "Closed"
+
+opening_hours.day4_settings:
+  type: mapping
+  label: "Friday"
+  mapping:
+    day-4-opens:
+      type: string
+      label: "Opens"
+    day-4-closes:
+      type: string
+      label: "Closes"
+    day-4-closed:
+      type: boolean
+      label: "Closed"
+
+opening_hours.day5_settings:
+  type: mapping
+  label: "Saturday"
+  mapping:
+    day-5-opens:
+      type: string
+      label: "Opens"
+    day-5-closes:
+      type: string
+      label: "Closes"
+    day-5-closed:
+      type: boolean
+      label: "Closed"
+
+opening_hours.day6_settings:
+  type: mapping
+  label: "Sunday"
+  mapping:
+    day-6-opens:
+      type: string
+      label: "Opens"
+    day-6-closes:
+      type: string
+      label: "Closes"
+    day-6-closed:
+      type: boolean
+      label: "Closed"
+
+opening_hours.settings:
+  type: config_object
+  label: "Opening hours settings"
+  mapping:
+    settings:
+      type: mapping
+      label: "Opening hours settings"
+      mapping:
+        day0:
+          type: opening_hours.day0_settings
+          label: "Monday"
+        day1:
+          type: opening_hours.day1_settings
+          label: "Tuesday"
+        day2:
+          type: opening_hours.day2_settings
+          label: "Wednesday"
+        day3:
+          type: opening_hours.day3_settings
+          label: "Thursday"
+        day4:
+          type: opening_hours.day4_settings
+          label: "Friday"
+        day5:
+          type: opening_hours.day5_settings
+          label: "Saturday"
+        day6:
+          type: opening_hours.day6_settings
+          label: "Sunday"

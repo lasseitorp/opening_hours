@@ -1,0 +1,32 @@
+opening_hours.regular:
+  path: "/admin/config/content/opening_hours/regular"
+  defaults:
+    _form: '\Drupal\opening_hours\Form\RegularOpeningHoursForm'
+    _title: "Opening Hours"
+  requirements:
+    _permission: "administer opening hours"
+
+opening_hours.exceptional:
+  path: "/admin/config/content/opening_hours/exceptional"
+  defaults:
+    _controller: '\Drupal\opening_hours\Controller\ExceptionalOpeningHoursController::content'
+    _title: "Exceptional opening hours"
+  requirements:
+    _permission: "administer opening hours"
+
+opening_hours.schedules:
+  path: "/admin/config/content/opening_hours/schedules"
+  defaults:
+    _controller: '\Drupal\opening_hours\Controller\ScheduleOpeningHoursController::content'
+    _title: "Schedules"
+  requirements:
+    _permission: "administer opening hours"
+
+opening_hours.schedule_edit:
+  path: "/admin/config/content/opening_hours/schedules/{id}/edit"
+  defaults:
+    _form: '\Drupal\opening_hours\Form\ScheduleOpeningHoursForm'
+    _title: "Edit schedule"
+  requirements:
+    _permission: "administer opening hours"
+    id: \d+

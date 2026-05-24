@@ -1,0 +1,274 @@
+# Copyright (c) 2025 Opening Hours module
+# This file is distributed under the same license as the Opening Hours module.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Opening Hours\n"
+"POT-Creation-Date: 2025-01-01 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Routing and menu
+msgid "Opening Hours"
+msgstr "Opening Hours"
+
+msgid "Exceptional opening hours"
+msgstr "Exceptional opening hours"
+
+msgid "Schedules"
+msgstr "Schedules"
+
+msgid "Edit schedule"
+msgstr "Edit schedule"
+
+msgid "Default"
+msgstr "Default"
+
+msgid "Overrides"
+msgstr "Overrides"
+
+msgid "Administer the opening hours."
+msgstr "Administer the opening hours."
+
+msgid "View opening hours"
+msgstr "View opening hours"
+
+msgid "Allows a user to configure opening hours settings"
+msgstr "Allows a user to configure opening hours settings"
+
+msgid "Administer opening hours configuration pages."
+msgstr "Administer opening hours configuration pages."
+
+# Block plugin labels
+msgid "Regular opening hours"
+msgstr "Regular opening hours"
+
+msgid "Opening hours today"
+msgstr "Opening hours today"
+
+# Block configuration
+msgid "Hide the closing times?"
+msgstr "Hide the closing times?"
+
+msgid "Group adjacent days with same opening hours?"
+msgstr "Group adjacent days with same opening hours?"
+
+msgid "Display full day names?"
+msgstr "Display full day names?"
+
+msgid "Add space between weekday and time?"
+msgstr "Add space between weekday and time?"
+
+msgid "Add colon after weekday?"
+msgstr "Add colon after weekday?"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Enter a short message to go with the regular opening hours."
+msgstr "Enter a short message to go with the regular opening hours."
+
+msgid "Enter a short message to go with the exceptional opening hours."
+msgstr "Enter a short message to go with the exceptional opening hours."
+
+# Today block
+msgid "Today's opening hours"
+msgstr "Today's opening hours"
+
+# RegularOpeningHoursForm
+msgid "Regular open hours"
+msgstr "Regular open hours"
+
+msgid "Enter the regular open hours"
+msgstr "Enter the regular open hours"
+
+# Day names (long)
+msgid "Monday"
+msgstr "Monday"
+
+msgid "Tuesday"
+msgstr "Tuesday"
+
+msgid "Wednesday"
+msgstr "Wednesday"
+
+msgid "Thursday"
+msgstr "Thursday"
+
+msgid "Friday"
+msgstr "Friday"
+
+msgid "Saturday"
+msgstr "Saturday"
+
+msgid "Sunday"
+msgstr "Sunday"
+
+# Day names (short)
+msgid "Mon"
+msgstr "Mon"
+
+msgid "Tue"
+msgstr "Tue"
+
+msgid "Wed"
+msgstr "Wed"
+
+msgid "Thu"
+msgstr "Thu"
+
+msgid "Fri"
+msgstr "Fri"
+
+msgid "Sat"
+msgstr "Sat"
+
+msgid "Sun"
+msgstr "Sun"
+
+# Common form labels
+msgid "Opens"
+msgstr "Opens"
+
+msgid "Closes"
+msgstr "Closes"
+
+msgctxt "Opening hours"
+msgid "Closed"
+msgstr "Closed"
+
+# ExceptionalOpeningHoursForm
+msgid "Add an exceptional date"
+msgstr "Add an exceptional date"
+
+msgid "Datum"
+msgstr "Date"
+
+msgid "Alias"
+msgstr "Alias"
+
+msgid "An alias for this date, e.g \"Christmas Day\""
+msgstr "An alias for this date, e.g \"Christmas Day\""
+
+msgid "Submit"
+msgstr "Submit"
+
+# ExceptionalOpeningHoursOverviewForm
+msgid "Date"
+msgstr "Date"
+
+msgid "No future exceptional dates found"
+msgstr "No future exceptional dates found"
+
+msgid "Delete"
+msgstr "Delete"
+
+# ScheduleOpeningHoursForm
+msgid "Schedule details"
+msgstr "Schedule details"
+
+msgid "Define the date range for this schedule. Exceptional dates within this range will still override these hours."
+msgstr "Define the date range for this schedule. Exceptional dates within this range will still override these hours."
+
+msgid "Label (optional)"
+msgstr "Label (optional)"
+
+msgid "e.g. Easter 2026"
+msgstr "e.g. Easter 2026"
+
+msgid "Start date"
+msgstr "Start date"
+
+msgid "End date"
+msgstr "End date"
+
+msgid "Opening hours for this schedule"
+msgstr "Opening hours for this schedule"
+
+msgid "Set the weekly opening hours that apply during the date range above."
+msgstr "Set the weekly opening hours that apply during the date range above."
+
+msgid "Copy from default hours"
+msgstr "Copy from default hours"
+
+msgid "Save schedule"
+msgstr "Save schedule"
+
+msgid "Add schedule"
+msgstr "Add schedule"
+
+msgid "End date must be on or after start date."
+msgstr "End date must be on or after start date."
+
+msgid "This date range overlaps with another schedule. When ranges overlap, the schedule with the higher weight is used."
+msgstr "This date range overlaps with another schedule. When ranges overlap, the schedule with the higher weight is used."
+
+msgid "Schedule has been updated."
+msgstr "Schedule has been updated."
+
+msgid "Schedule has been added."
+msgstr "Schedule has been added."
+
+# ScheduleOpeningHoursOverviewForm
+msgid "Active"
+msgstr "Active"
+
+msgid "Upcoming"
+msgstr "Upcoming"
+
+msgid "Past"
+msgstr "Past"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "—"
+msgstr "—"
+
+msgid "This date range overlaps another schedule. When ranges overlap, the schedule with the higher weight is used."
+msgstr "This date range overlaps another schedule. When ranges overlap, the schedule with the higher weight is used."
+
+msgid "No schedules yet. Add one below."
+msgstr "No schedules yet. Add one below."
+
+msgid "Delete selected"
+msgstr "Delete selected"
+
+msgid "Selected schedules have been deleted."
+msgstr "Selected schedules have been deleted."
+
+# Templates - today-block
+msgctxt "Opening hours"
+msgid "Today we are closed"
+msgstr "Today we are closed"
+
+msgctxt "Opening hours"
+msgid "Open today from"
+msgstr "Open today from"
+
+msgctxt "Opening hours"
+msgid "Open today"
+msgstr "Open today"
+
+# Help topic
+msgid "Creates blocks with opening hours by week or day or by Exceptional opening hours."
+msgstr "Creates blocks with opening hours by week or day or by Exceptional opening hours."
+
+# Module info (opening_hours.info.yml)
+msgid "Creates blocks with opening hours by week or day or exceptional."
+msgstr "Creates blocks with opening hours by week or day or exceptional."
+
+# Config schema (used in config UI)
+msgid "Opening hours settings"
+msgstr "Opening hours settings"

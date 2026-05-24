@@ -1,0 +1,14 @@
+services:
+  opening_hours.services:
+    class: Drupal\opening_hours\OpeningHoursService
+    arguments:
+      - '@database'
+      - '@config.factory'
+
+  opening_hours.help_redirect_subscriber:
+    class: Drupal\opening_hours\EventSubscriber\HelpPageRedirectSubscriber
+    arguments:
+      - '@current_route_match'
+      - '@router.no_access_checks'
+    tags:
+      - { name: event_subscriber }
