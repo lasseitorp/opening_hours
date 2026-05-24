@@ -272,3 +272,44 @@ msgstr "Skapar block med öppettider per vecka eller dag eller särskilda."
 # Config schema (used in config UI)
 msgid "Opening hours settings"
 msgstr "Inställningar för öppettider"
+
+# Routing - Settings tab
+msgid "Settings"
+msgstr "Inställningar"
+
+# OpeningHoursSettingsForm
+msgid "Time range"
+msgstr "Tidsintervall"
+
+msgid "Configure the range and granularity of the time select lists."
+msgstr "Konfigurera intervall och steg för tidsvalslistorna."
+
+msgid "Minimum"
+msgstr "Minimum"
+
+msgid "Earliest hour available in the time select lists."
+msgstr "Tidigaste timme tillgänglig i tidsvalslistorna."
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "Latest hour available in the time select lists."
+msgstr "Senaste timme tillgänglig i tidsvalslistorna."
+
+msgid "Interval"
+msgstr "Intervall"
+
+msgid "15 minutes"
+msgstr "15 minuter"
+
+msgid "30 minutes"
+msgstr "30 minuter"
+
+msgid "60 minutes"
+msgstr "60 minuter"
+
+msgid "Time step granularity in minutes."
+msgstr "Tidssteg i minuter."
+
+msgid "Maximum must be greater than minimum."
+msgstr "Maximum måste vara större än minimum."

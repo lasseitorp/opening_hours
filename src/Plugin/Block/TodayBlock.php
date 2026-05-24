@@ -88,26 +88,26 @@ class TodayBlock extends BlockBase implements ContainerFactoryPluginInterface {
    * {@inheritdoc}
    */
   public function build() {
-    $todays_date = $this->openingHoursService->getTodaysDateYmd();
+    $todays_date = date('Y-m-d');
     $hours = $this->openingHoursService->getHoursForDate($todays_date);
 
     $build = [
       '#closed' => $hours['closed'],
       '#opening_time' => $hours['opens'],
       '#closing_time' => $hours['closes'],
-      '#theme' => 'today_block',
+      '#theme' => 'opening_hours_today_block',
       '#hide_closing_time' => $this->configuration['opening_hours_hide_closingtime'],
-      '#title' => $this->t("Today's opening hours"),
       '#attached' => [
         'library' => ['opening_hours/opening_hours_base_styles'],
       ],
       '#cache' => [
+        'max-age' => $this->openingHoursService->getMaxAgeUntilStartOfNextDay(),
+        'contexts' => ['day'],
         'tags' => [
           'config:opening_hours.settings',
           'opening_hours_exceptional',
           'opening_hours_schedule',
         ],
-        'max-age' => $this->openingHoursService->getMaxAgeUntilStartOfNextDay(),
       ],
     ];
     return $build;

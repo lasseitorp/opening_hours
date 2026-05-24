@@ -51,14 +51,22 @@ class OpeningHoursService {
    * @return array
    *   Associative array of time strings keyed by the same time string.
    */
-  public function openingshoursTimeList($minute_interval = 15): array {
-    $openhours_intervals = [];
+  public function openingHoursTimeList($minute_interval = NULL): array {
+    $config = $this->configFactory->get('opening_hours.settings');
+    $time_range = $config->get('time_range') ?? [];
 
-    for ($hour = 0; $hour < 25; $hour++) {
-      for ($minute = 0; $minute < 4; $minute++) {
-        $time = sprintf('%02d', $hour) . ':' . sprintf('%02d', $minute * $minute_interval);
+    $min_hour = (int) ($time_range['minimum'] ?? 0);
+    $max_hour = (int) ($time_range['maximum'] ?? 24);
+    $interval = $minute_interval ?? (int) ($time_range['interval'] ?? 15);
+
+    $openhours_intervals = [];
+    $steps_per_hour = (int) (60 / $interval);
+
+    for ($hour = $min_hour; $hour <= $max_hour; $hour++) {
+      for ($minute = 0; $minute < $steps_per_hour; $minute++) {
+        $time = sprintf('%02d', $hour) . ':' . sprintf('%02d', $minute * $interval);
         $openhours_intervals[$time] = $time;
-        if ($hour == 24) {
+        if ($hour == $max_hour) {
           break 2;
         }
       }
@@ -165,50 +173,4 @@ class OpeningHoursService {
 
     return $row ?: NULL;
   }
-
-  /**
-   * Returns today's date (Y-m-d) in the site default timezone.
-   *
-   * @return string
-   *   Date in Y-m-d form.
-   */
-  public function getTodaysDateYmd(): string {
-    $now = new \DateTimeImmutable('now', $this->getSiteDateTimeZone());
-    return $now->format('Y-m-d');
-  }
-
-  /**
-   * Seconds from now until the start of the next day in the site default timezone.
-   *
-   * Suitable for #cache max-age for output that is keyed to the current calendar day.
-   *
-   * @return int
-   *   Non-negative max-age in seconds.
-   */
-  public function getMaxAgeUntilStartOfNextDay(): int {
-    $now = new \DateTimeImmutable('now', $this->getSiteDateTimeZone());
-    $start_of_next = $now->setTime(0, 0, 0)->modify('+1 day');
-    return max(0, $start_of_next->getTimestamp() - $now->getTimestamp());
-  }
-
-  /**
-   * Returns the active DateTimeZone for the site.
-   *
-   * @return \DateTimeZone
-   *   Timezone from system date config, with safe fallbacks.
-   */
-  protected function getSiteDateTimeZone(): \DateTimeZone {
-    $id = (string) $this->configFactory->get('system.date')->get('timezone.default');
-    if ($id === '' || $id === '0') {
-      $id = \date_default_timezone_get();
-    }
-    try {
-      return new \DateTimeZone($id);
-    }
-    catch (\Exception $e) {
-      // Fall back to UTC on invalid or missing config.
-      return new \DateTimeZone('UTC');
-    }
-  }
-
 }

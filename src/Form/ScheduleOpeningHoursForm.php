@@ -2,8 +2,6 @@
 
 namespace Drupal\opening_hours\Form;
 
-use Drupal\Core\Ajax\AjaxResponse;
-use Drupal\Core\Ajax\ReplaceCommand;
 use Drupal\Core\Cache\Cache;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Database\Connection;
@@ -130,8 +128,7 @@ class ScheduleOpeningHoursForm extends FormBase {
     $is_edit = $id !== NULL;
     $schedule_data = $is_edit ? $this->loadSchedule($id) : ['schedule' => NULL, 'days' => []];
 
-    $interval = 15;
-    $openhours_intervals = $this->openingHoursService->openingshoursTimeList($interval);
+    $openhours_intervals = $this->openingHoursService->openingHoursTimeList();
 
     $form['#prefix'] = '<div id="schedule-opening-hours">';
     $form['#suffix'] = '</div>';
@@ -222,24 +219,10 @@ class ScheduleOpeningHoursForm extends FormBase {
         '#default_value' => $default_closes,
       ];
 
-      $stored_closed = $day_row ? (bool) $day_row->closed : FALSE;
-      if (($form_state->hasValue(['settings', 'day' . $day_idx, 'day-' . $day_idx . '-closed']) &&
-          $form_state->getValue(['settings', 'day' . $day_idx, 'day-' . $day_idx . '-closed']) == TRUE) ||
-          (!$form_state->hasValue(['settings', 'day' . $day_idx, 'day-' . $day_idx . '-closed']) &&
-          $stored_closed)) {
-        $form['settings']['day' . $day_idx]['day-' . $day_idx . '-closes']['#disabled'] = TRUE;
-        $form['settings']['day' . $day_idx]['day-' . $day_idx . '-opens']['#disabled'] = TRUE;
-      }
-
       $form['settings']['day' . $day_idx]['day-' . $day_idx . '-closed'] = [
         '#type' => 'checkbox',
         '#title' => $this->t('Closed'),
         '#default_value' => $default_closed,
-        '#ajax' => [
-          'event' => 'change',
-          'callback' => '::ajaxCallback',
-          'wrapper' => 'schedule-day-' . $day_idx,
-        ],
       ];
     }
 
@@ -260,15 +243,6 @@ class ScheduleOpeningHoursForm extends FormBase {
     ];
 
     return $form;
-  }
-
-  /**
-   * Ajax callback for toggling disabled time fields when closed changes.
-   */
-  public function ajaxCallback(array &$form, FormStateInterface $form_state) {
-    $response = new AjaxResponse();
-    $response->addCommand(new ReplaceCommand('#schedule-opening-hours', $form));
-    return $response;
   }
 
   /**
@@ -326,12 +300,6 @@ class ScheduleOpeningHoursForm extends FormBase {
     $id = $form_state->getValue('schedule_id');
     $is_edit = $id !== NULL;
 
-    // Disabled time fields are omitted from input; keep prior DB values on edit.
-    $previous_days = [];
-    if ($is_edit) {
-      $previous_days = $this->loadSchedule($id)['days'];
-    }
-
     if ($is_edit) {
       $this->database->update('opening_hours_schedule')
         ->fields([
@@ -361,17 +329,12 @@ class ScheduleOpeningHoursForm extends FormBase {
     for ($day_idx = 0; $day_idx < 7; $day_idx++) {
       $day = $settings_values['day' . $day_idx] ?? [];
       $closed = !empty($day['day-' . $day_idx . '-closed']) ? 1 : 0;
-      $prev_row = $previous_days[$day_idx] ?? NULL;
-      $opens = $day['day-' . $day_idx . '-opens'] ?? ($prev_row ? $prev_row->opens : NULL);
-      $closes = $day['day-' . $day_idx . '-closes'] ?? ($prev_row ? $prev_row->closes : NULL);
-      $opens = $opens ?? '09:00';
-      $closes = $closes ?? '17:00';
       $this->database->insert('opening_hours_schedule_day')
         ->fields([
           'schedule_id' => $id,
           'day_index' => $day_idx,
-          'opens' => $opens,
-          'closes' => $closes,
+          'opens' => $day['day-' . $day_idx . '-opens'] ?? '09:00',
+          'closes' => $day['day-' . $day_idx . '-closes'] ?? '17:00',
           'closed' => $closed,
         ])
         ->execute();

@@ -1,3 +1,7 @@
+time_range:
+  minimum: 0
+  maximum: 24
+  interval: 15
 settings:
   day0:
     day-0-opens: "11:00"

@@ -51,8 +51,7 @@ class ExceptionalOpeningHoursForm extends FormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
-    $interval = 15;
-    $openhours_intervals = $this->openingHoursService->openingshoursTimeList($interval);
+    $openhours_intervals = $this->openingHoursService->openingHoursTimeList();
 
     $form = [];
 

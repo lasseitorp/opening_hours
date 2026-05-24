@@ -1,0 +1,68 @@
+{#
+/**
+* @file
+* Default theme implementation to display a block.
+*
+* @see template_preprocess_block()
+*
+* @ingroup themeable
+*/
+#}
+{% set classes = ['opening-hours__exceptional'] %}
+
+{% set list_classes = [
+  'opening-hours__list',
+  spacer ? 'opening-hours__list--flex',
+  colon ? 'opening-hours__list--colon',
+] %}
+
+{% apply spaceless %}
+<div {{ attributes.addClass(classes) }}>
+  <ul {{ create_attribute().addClass(list_classes) }}>
+    {% for item in items %}
+      <li class="opening-hours__list-item">
+        <span class="opening-hours__list-item--weekday">
+          {% if item.alias %}
+            {{ item.alias }}
+          {% else %}
+            {{ item.date }}
+          {% endif %}
+        </span>
+
+        {% if spacer %}
+          <span
+            class="opening-hours__list-item opening-hours__list-item--spacer"
+          >
+
+          </span>
+        {% endif %}
+
+        {% if item.closed %}
+          <span class="opening-hours__list-item--closed">
+            {{
+              'Closed'|t(
+                {},
+                {
+                  context: 'Opening hours',
+                },
+              )
+            }}
+          </span>
+        {% else %}
+          <span class="opening-hours__list-item--time">
+            {{ item.opening_time }}
+            {% if not hide_closing_time %}
+              - {{ item.closing_time }}
+            {% endif %}
+          </span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% if message %}
+    <div class="opening-hours__message">
+      {{ message|raw }}
+    </div>
+  {% endif %}
+</div>
+{% endapply %}

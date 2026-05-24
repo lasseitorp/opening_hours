@@ -118,7 +118,7 @@ class ExceptionalBlock extends BlockBase implements ContainerFactoryPluginInterf
     $build = [];
     $items = [];
 
-    $todays_date = $this->openingHoursService->getTodaysDateYmd();
+    $todays_date = date('Y-m-d');
 
     $database = \Drupal::database();
     $query = $database->select('opening_hours_exceptional', 'e')
@@ -139,18 +139,16 @@ class ExceptionalBlock extends BlockBase implements ContainerFactoryPluginInterf
       ];
     }
 
-    $build['#theme'] = 'exceptional_block';
+    $build['#theme'] = 'opening_hours_exceptional_block';
     $build['#items'] = $items;
     $build['#hide_closing_time'] = $this->configuration['opening_hours_hide_closingtime'];
     $build['#spacer'] = $this->configuration['opening_hours_add_spacer'];
     $build['#colon'] = $this->configuration['opening_hours_add_colon'];
     $build['#message'] = $this->configuration['opening_hours_block_body']['value'] ?? '';
-    $build['#title'] = $this->t('Exceptional opening hours');
     $build['#attached']['library'][] = 'opening_hours/opening_hours_base_styles';
-    $build['#cache'] = [
-      'tags' => ['opening_hours_exceptional'],
-      'max-age' => $this->openingHoursService->getMaxAgeUntilStartOfNextDay(),
-    ];
+    $build['#cache']['tags'] = ['opening_hours_exceptional'];
+    $build['#cache']['max-age'] = $this->openingHoursService->getMaxAgeUntilStartOfNextDay();
+    $build['#cache']['contexts'][] = 'day';
     return $build;
   }
 

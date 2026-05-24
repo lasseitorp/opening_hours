@@ -86,8 +86,7 @@ class RegularOpeningHoursForm extends ConfigFormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
     $settings = $this->configFactory->get('opening_hours.settings')->get('settings') ?? [];
-    $interval = 15;
-    $openhours_intervals = $this->openingHoursService->openingshoursTimeList($interval);
+    $openhours_intervals = $this->openingHoursService->openingHoursTimeList();
 
     $form['#prefix'] = '<div id="regular-opening-hours">';
     $form['#suffix'] = '</div>';

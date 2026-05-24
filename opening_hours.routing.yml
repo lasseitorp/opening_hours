@@ -22,6 +22,14 @@ opening_hours.schedules:
   requirements:
     _permission: "administer opening hours"
 
+opening_hours.settings:
+  path: "/admin/config/content/opening_hours/settings"
+  defaults:
+    _form: '\Drupal\opening_hours\Form\OpeningHoursSettingsForm'
+    _title: "Settings"
+  requirements:
+    _permission: "administer opening hours"
+
 opening_hours.schedule_edit:
   path: "/admin/config/content/opening_hours/schedules/{id}/edit"
   defaults:

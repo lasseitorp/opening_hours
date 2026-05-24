@@ -10,10 +10,9 @@
  */
 function opening_hours_theme() {
   return [
-    'exceptional_block' => [
+    'opening_hours_exceptional_block' => [
       'variables' => [
         'items' => NULL,
-        'group' => NULL,
         'colon' => NULL,
         'spacer' => NULL,
         'hide_closing_time' => NULL,
@@ -21,7 +20,7 @@ function opening_hours_theme() {
       ],
       'render element' => 'children',
     ],
-    'today_block' => [
+    'opening_hours_today_block' => [
       'variables' => [
         'opening_time' => NULL,
         'closing_time' => NULL,
@@ -30,7 +29,7 @@ function opening_hours_theme() {
       ],
       'render element' => 'children',
     ],
-    'regular_block' => [
+    'opening_hours_regular_block' => [
       'variables' => [
         'items' => NULL,
         'group' => NULL,

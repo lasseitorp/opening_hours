@@ -10,3 +10,8 @@ opening_hours.exceptional:
   title: "Overrides"
   route_name: opening_hours.exceptional
   base_route: opening_hours.regular
+opening_hours.settings:
+  title: "Settings"
+  route_name: opening_hours.settings
+  base_route: opening_hours.regular
+  weight: 10

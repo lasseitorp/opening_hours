@@ -186,16 +186,17 @@ class RegularBlock extends BlockBase implements ContainerFactoryPluginInterface 
     }
 
     $build = [];
-    $build['#theme'] = 'regular_block';
+    $build['#theme'] = 'opening_hours_regular_block';
     $build['#items'] = $items;
     $build['#hide_closing_time'] = $this->configuration['opening_hours_hide_closingtime'];
     $build['#spacer'] = $this->configuration['opening_hours_add_spacer'];
     $build['#colon'] = $this->configuration['opening_hours_add_colon'];
     $build['#group'] = $this->configuration['opening_hours_group_days'];
     $build['#message'] = $this->configuration['opening_hours_block_body']['value'] ?? '';
-    $build['#title'] = $this->t('Regular opening hours');
     $build['#attached']['library'][] = 'opening_hours/opening_hours_base_styles';
     $build['#cache']['tags'] = ['config:opening_hours.settings'];
+    $build['#cache']['max-age'] = $this->openingHoursService->getMaxAgeUntilStartOfNextDay();
+    $build['#cache']['contexts'][] = 'day';
     return $build;
   }
 

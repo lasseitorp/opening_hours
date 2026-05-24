@@ -1,0 +1,75 @@
+{#
+/**
+* @file
+* Default theme implementation to display a block.
+*
+* @see template_preprocess_block()
+*
+* @ingroup themeable
+*
+* Available variables:
+* - items: A nested list of items. Each item contains:
+*   - day: The day of the week
+*   - opening_time: The opening time
+*   - closing_time: The closing time
+*   - closed: TRUE if is closed all day
+* - group: TRUE if group by adjacent day
+* - hide_closing_time: TRUE if only displaying the opening time is wanted
+* - colon: TRUE if a colon after the week day is wanted
+* - spacer: TRUE if a spacer span is wanted
+* - message: An optional full HTML message
+*/
+#}
+
+{% set classes = ['opening-hours__regular'] %}
+
+{% set list_classes = [
+  'opening-hours__list',
+  spacer ? 'opening-hours__list--flex',
+  colon ? 'opening-hours__list--colon',
+] %}
+
+{% apply spaceless %}
+<div {{ attributes.addClass(classes) }}>
+  <ul {{ create_attribute().addClass(list_classes) }}>
+    {% for item in items %}
+      <li class="opening-hours__list-item">
+        <span class="opening-hours__list-item--weekday">{{ item.day }}</span>
+
+        {% if spacer %}
+          <span
+            class="opening-hours__list-item opening-hours__list-item--spacer"
+          >
+
+          </span>
+        {% endif %}
+
+        {% if item.closed %}
+          <span class="opening-hours__list-item--closed">
+            {{
+              'Closed'|t(
+                {},
+                {
+                  context: 'Opening hours',
+                },
+              )
+            }}
+          </span>
+        {% else %}
+          <span class="opening-hours__list-item--time">
+            {{ item.opening_time }}
+            {% if not hide_closing_time %}
+              - {{ item.closing_time }}
+            {% endif %}
+          </span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% if message %}
+    <div class="opening-hours__message">
+      {{ message|raw }}
+    </div>
+  {% endif %}
+</div>
+{% endapply %}

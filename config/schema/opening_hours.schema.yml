@@ -103,6 +103,19 @@ opening_hours.settings:
   type: config_object
   label: "Opening hours settings"
   mapping:
+    time_range:
+      type: mapping
+      label: "Time range settings"
+      mapping:
+        minimum:
+          type: integer
+          label: "Minimum hour"
+        maximum:
+          type: integer
+          label: "Maximum hour"
+        interval:
+          type: integer
+          label: "Interval in minutes"
     settings:
       type: mapping
       label: "Opening hours settings"

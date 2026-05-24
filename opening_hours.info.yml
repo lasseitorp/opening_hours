@@ -1,6 +1,7 @@
-name: 'Opening Hours'
+name: "Opening Hours"
 type: module
-description: 'Creates blocks with opening hours by week or day or exceptional.'
+description: "Creates blocks with opening hours by week or day or exceptional."
 core_version_requirement: ^8.8.0 || ^9 || ^10 || ^11
-package: 'Emotion'
+package: "Emotion"
 configure: opening_hours.regular
+version: 1.0.0

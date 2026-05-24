@@ -1,0 +1,52 @@
+{#
+/**
+* @file
+* Default theme implementation to display a block.
+*
+* @see template_preprocess_block()
+*
+* @ingroup themeable
+*/
+#}
+{% set classes = ['opening-hours__today'] %}
+<div {{ attributes.addClass(classes) }}>
+  {% if closed %}
+    <span class="opening-hours__text--closed">
+      {{
+        'Today we are closed'|t(
+          {},
+          {
+            context: 'Opening hours',
+          },
+        )
+      }}
+    </span>
+  {% else %}
+    <span class="opening-hours__text">
+      {% if hide_closing_time %}
+        {{
+          'Open today from'|t(
+            {},
+            {
+              context: 'Opening hours',
+            },
+          )
+        }}:
+      {% else %}
+        {{
+          'Open today'|t(
+            {},
+            {
+              context: 'Opening hours',
+            },
+          )
+        }}:
+      {% endif %}
+    </span>
+    <span class="opening-hours__time">
+      {{ opening_time }}{% if not hide_closing_time %}
+        - {{ closing_time }}
+      {% endif %}
+    </span>
+  {% endif %}
+</div>

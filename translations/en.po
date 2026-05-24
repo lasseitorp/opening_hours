@@ -272,3 +272,44 @@ msgstr "Creates blocks with opening hours by week or day or exceptional."
 # Config schema (used in config UI)
 msgid "Opening hours settings"
 msgstr "Opening hours settings"
+
+# Routing - Settings tab
+msgid "Settings"
+msgstr "Settings"
+
+# OpeningHoursSettingsForm
+msgid "Time range"
+msgstr "Time range"
+
+msgid "Configure the range and granularity of the time select lists."
+msgstr "Configure the range and granularity of the time select lists."
+
+msgid "Minimum"
+msgstr "Minimum"
+
+msgid "Earliest hour available in the time select lists."
+msgstr "Earliest hour available in the time select lists."
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "Latest hour available in the time select lists."
+msgstr "Latest hour available in the time select lists."
+
+msgid "Interval"
+msgstr "Interval"
+
+msgid "15 minutes"
+msgstr "15 minutes"
+
+msgid "30 minutes"
+msgstr "30 minutes"
+
+msgid "60 minutes"
+msgstr "60 minutes"
+
+msgid "Time step granularity in minutes."
+msgstr "Time step granularity in minutes."
+
+msgid "Maximum must be greater than minimum."
+msgstr "Maximum must be greater than minimum."

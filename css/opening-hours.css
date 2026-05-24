@@ -11,6 +11,10 @@
   display: flex;
 }
 
+.opening-hours__list--colon .opening-hours__item--weekday::after {
+  content: ":";
+}
+
 .opening-hours__item--spacer {
   flex: 1;
   border-bottom: 1px dotted;
@@ -26,5 +30,5 @@
 }
 
 .container-inline .form-item--closed label::after {
-  content: '';
+  content: "";
 }

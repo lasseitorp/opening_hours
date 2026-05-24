@@ -275,3 +275,44 @@ msgstr ""
 # Config schema (used in config UI)
 msgid "Opening hours settings"
 msgstr ""
+
+# Routing - Settings tab
+msgid "Settings"
+msgstr ""
+
+# OpeningHoursSettingsForm
+msgid "Time range"
+msgstr ""
+
+msgid "Configure the range and granularity of the time select lists."
+msgstr ""
+
+msgid "Minimum"
+msgstr ""
+
+msgid "Earliest hour available in the time select lists."
+msgstr ""
+
+msgid "Maximum"
+msgstr ""
+
+msgid "Latest hour available in the time select lists."
+msgstr ""
+
+msgid "Interval"
+msgstr ""
+
+msgid "15 minutes"
+msgstr ""
+
+msgid "30 minutes"
+msgstr ""
+
+msgid "60 minutes"
+msgstr ""
+
+msgid "Time step granularity in minutes."
+msgstr ""
+
+msgid "Maximum must be greater than minimum."
+msgstr ""

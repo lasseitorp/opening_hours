@@ -1,0 +1,105 @@
+<?php
+
+namespace Drupal\opening_hours\Form;
+
+use Drupal\Core\Form\ConfigFormBase;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Settings form for Opening Hours time range configuration.
+ */
+class OpeningHoursSettingsForm extends ConfigFormBase {
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getFormId() {
+    return 'opening_hours_settings_form';
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function getEditableConfigNames() {
+    return ['opening_hours.settings'];
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function buildForm(array $form, FormStateInterface $form_state) {
+    $config = $this->config('opening_hours.settings');
+    $time_range = $config->get('time_range') ?? [];
+
+    $hour_options = [];
+    for ($i = 0; $i <= 24; $i++) {
+      $label = sprintf('%02d', $i);
+      $hour_options[$i] = $label;
+    }
+
+    $form['time_range'] = [
+      '#type' => 'fieldset',
+      '#title' => $this->t('Time range'),
+      '#description' => $this->t('Configure the range and granularity of the time select lists.'),
+      '#tree' => TRUE,
+    ];
+
+    $form['time_range']['minimum'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Minimum'),
+      '#options' => $hour_options,
+      '#default_value' => $time_range['minimum'] ?? 0,
+      '#description' => $this->t('Earliest hour available in the time select lists.'),
+    ];
+
+    $form['time_range']['maximum'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Maximum'),
+      '#options' => $hour_options,
+      '#default_value' => $time_range['maximum'] ?? 24,
+      '#description' => $this->t('Latest hour available in the time select lists.'),
+    ];
+
+    $form['time_range']['interval'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Interval'),
+      '#options' => [
+        15 => $this->t('15 minutes'),
+        30 => $this->t('30 minutes'),
+        60 => $this->t('60 minutes'),
+      ],
+      '#default_value' => $time_range['interval'] ?? 15,
+      '#description' => $this->t('Time step granularity in minutes.'),
+    ];
+
+    return parent::buildForm($form, $form_state);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function validateForm(array &$form, FormStateInterface $form_state) {
+    $min = (int) $form_state->getValue(['time_range', 'minimum']);
+    $max = (int) $form_state->getValue(['time_range', 'maximum']);
+
+    if ($min >= $max) {
+      $form_state->setErrorByName('time_range][maximum', $this->t('Maximum must be greater than minimum.'));
+    }
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function submitForm(array &$form, FormStateInterface $form_state) {
+    $this->config('opening_hours.settings')
+      ->set('time_range', [
+        'minimum' => (int) $form_state->getValue(['time_range', 'minimum']),
+        'maximum' => (int) $form_state->getValue(['time_range', 'maximum']),
+        'interval' => (int) $form_state->getValue(['time_range', 'interval']),
+      ])
+      ->save();
+
+    parent::submitForm($form, $form_state);
+  }
+
+}
