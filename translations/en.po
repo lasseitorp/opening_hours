@@ -178,8 +178,8 @@ msgstr "Define the date range for this schedule. Exceptional dates within this r
 msgid "Label (optional)"
 msgstr "Label (optional)"
 
-msgid "e.g. Easter 2026"
-msgstr "e.g. Easter 2026"
+msgid "e.g. Easter"
+msgstr "e.g. Easter"
 
 msgid "Start date"
 msgstr "Start date"

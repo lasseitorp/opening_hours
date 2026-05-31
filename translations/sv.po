@@ -178,8 +178,8 @@ msgstr "Ange datumintervallet för detta schema. Särskilda datum inom intervall
 msgid "Label (optional)"
 msgstr "Etikett (valfritt)"
 
-msgid "e.g. Easter 2026"
-msgstr "t.ex. Påsk 2026"
+msgid "e.g. Easter"
+msgstr "t.ex. Påsk"
 
 msgid "Start date"
 msgstr "Startdatum"

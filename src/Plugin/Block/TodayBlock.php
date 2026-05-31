@@ -88,26 +88,31 @@ class TodayBlock extends BlockBase implements ContainerFactoryPluginInterface {
    * {@inheritdoc}
    */
   public function build() {
-    $todays_date = date('Y-m-d');
-    $hours = $this->openingHoursService->getHoursForDate($todays_date);
-
     $build = [
-      '#closed' => $hours['closed'],
-      '#opening_time' => $hours['opens'],
-      '#closing_time' => $hours['closes'],
       '#theme' => 'opening_hours_today_block',
       '#hide_closing_time' => $this->configuration['opening_hours_hide_closingtime'],
       '#attached' => [
-        'library' => ['opening_hours/opening_hours_base_styles'],
-      ],
-      '#cache' => [
-        'max-age' => $this->openingHoursService->getMaxAgeUntilStartOfNextDay(),
-        'contexts' => ['day'],
-        'tags' => [
-          'config:opening_hours.settings',
-          'opening_hours_exceptional',
-          'opening_hours_schedule',
+        'library' => [
+          'opening_hours/opening_hours_base_styles',
+          'opening_hours/opening_hours_today',
         ],
+        'drupalSettings' => [
+          'openingHours' => [
+            'endpoint' => '/opening-hours/today',
+            'strings' => [
+              'closed'        => (string) $this->t('Today we are closed', [], ['context' => 'Opening hours']),
+              'openToday'     => (string) $this->t('Open today', [], ['context' => 'Opening hours']),
+              'openTodayFrom' => (string) $this->t('Open today from', [], ['context' => 'Opening hours']),
+            ],
+          ],
+        ],
+      ],
+      // The block renders only a placeholder — the actual hours come from JS.
+      // Cache permanently; vary by language so translations are correct.
+      '#cache' => [
+        'max-age' => \Drupal\Core\Cache\Cache::PERMANENT,
+        'contexts' => ['languages:language_interface'],
+        'tags' => ['config:opening_hours.settings'],
       ],
     ];
     return $build;

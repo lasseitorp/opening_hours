@@ -3,3 +3,12 @@ opening_hours_base_styles:
   css:
     theme:
       css/opening-hours.css: {}
+
+opening_hours_today:
+  version: 1.x
+  js:
+    js/opening-hours-today.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

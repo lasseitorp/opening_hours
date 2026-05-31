@@ -153,9 +153,10 @@ class ScheduleOpeningHoursForm extends FormBase {
 
     $form['schedule']['label'] = [
       '#type' => 'textfield',
-      '#title' => $this->t('Label (optional)'),
-      '#description' => $this->t('e.g. Easter 2026'),
+      '#title' => $this->t('Label'),
+      '#description' => $this->t('e.g. Easter'),
       '#default_value' => $default_label,
+      '#required' => TRUE,
     ];
 
     $form['schedule']['start_date'] = [

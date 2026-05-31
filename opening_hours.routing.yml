@@ -1,3 +1,11 @@
+opening_hours.today_json:
+  path: "/opening-hours/today"
+  defaults:
+    _controller: '\Drupal\opening_hours\Controller\TodayController::today'
+    _title: "Today's opening hours"
+  requirements:
+    _access: 'TRUE'
+
 opening_hours.regular:
   path: "/admin/config/content/opening_hours/regular"
   defaults:

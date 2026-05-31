@@ -1,52 +1,18 @@
 {#
 /**
-* @file
-* Default theme implementation to display a block.
-*
-* @see template_preprocess_block()
-*
-* @ingroup themeable
-*/
+ * @file
+ * Template for the opening hours today block.
+ *
+ * The content is intentionally empty — opening-hours-today.js fetches
+ * /opening-hours/today and populates the element at runtime, bypassing the
+ * Drupal/Varnish page cache so anonymous users always see the current hours.
+ *
+ * Variables:
+ * - hide_closing_time: boolean passed through to JS via data attribute.
+ */
 #}
 {% set classes = ['opening-hours__today'] %}
-<div {{ attributes.addClass(classes) }}>
-  {% if closed %}
-    <span class="opening-hours__text--closed">
-      {{
-        'Today we are closed'|t(
-          {},
-          {
-            context: 'Opening hours',
-          },
-        )
-      }}
-    </span>
-  {% else %}
-    <span class="opening-hours__text">
-      {% if hide_closing_time %}
-        {{
-          'Open today from'|t(
-            {},
-            {
-              context: 'Opening hours',
-            },
-          )
-        }}:
-      {% else %}
-        {{
-          'Open today'|t(
-            {},
-            {
-              context: 'Opening hours',
-            },
-          )
-        }}:
-      {% endif %}
-    </span>
-    <span class="opening-hours__time">
-      {{ opening_time }}{% if not hide_closing_time %}
-        - {{ closing_time }}
-      {% endif %}
-    </span>
-  {% endif %}
+<div {{ attributes.addClass(classes) }}
+     data-opening-hours-today
+     data-hide-closing-time="{{ hide_closing_time ? '1' : '0' }}">
 </div>

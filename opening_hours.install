@@ -72,7 +72,7 @@ function opening_hours_schema() {
         'type' => 'varchar',
         'length' => 255,
         'not null' => FALSE,
-        'description' => 'Optional label (e.g. Easter 2026).',
+        'description' => 'Optional label (e.g. Easter).',
       ],
       'start_date' => [
         'type' => 'varchar',

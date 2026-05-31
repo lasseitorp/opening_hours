@@ -9,7 +9,7 @@ A Drupal module for managing and displaying business opening hours. Configure a 
 ## Features
 
 - **Default weekly hours** — Set opening and closing times for each day of the week (Monday–Sunday), including a closed-day option.
-- **Schedules** — Create date-range schedules (e.g. "Easter 2026") with their own weekly hours. When ranges overlap, the schedule with the highest weight wins; ties are broken by the most recently created schedule.
+- **Schedules** — Create date-range schedules (e.g. "Easter") with their own weekly hours. When ranges overlap, the schedule with the highest weight wins; ties are broken by the most recently created schedule.
 - **Exceptional overrides** — Override hours for individual dates (holidays, special events). Optional alias labels (e.g. "Christmas Eve") are supported.
 - **Three display blocks** — Show the regular week, today's hours, or upcoming exceptional dates.
 - **Configurable time pickers** — Control the minimum hour, maximum hour, and interval (15, 30, or 60 minutes) used in admin forms.
