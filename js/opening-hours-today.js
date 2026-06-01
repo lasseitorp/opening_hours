@@ -2,7 +2,10 @@
 
   Drupal.behaviors.openingHoursToday = {
     attach: function (context) {
-      once('opening-hours-today', '[data-opening-hours-today]', context).forEach(function (el) {
+      // `once` internally calls getElementById which only exists on Document.
+      // Normalise to document when context is a plain Element (Ajax/BigPipe).
+      var ctx = (context && context.querySelectorAll) ? context : document;
+      once('opening-hours-today', '[data-opening-hours-today]', ctx).forEach(function (el) {
         var hideClosingTime = el.dataset.hideClosingTime === '1';
         var strings = drupalSettings.openingHours.strings;
 

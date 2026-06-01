@@ -6,6 +6,17 @@
  */
 
 /**
+ * Implements hook_locale_translation_projects_alter().
+ */
+function opening_hours_locale_translation_projects_alter(&$projects) {
+  // Point Drupal's locale system at the local .po files so that
+  // `drush locale-check && drush locale-update` picks them up without
+  // needing a drupal.org project page or a remote translation server.
+  $path = \Drupal::service('extension.path.resolver')->getPath('module', 'opening_hours');
+  $projects['opening_hours']['info']['interface translation server pattern'] = $path . '/translations/%project.%language.po';
+}
+
+/**
  * Implements hook_theme().
  */
 function opening_hours_theme() {
