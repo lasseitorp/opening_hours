@@ -11,8 +11,9 @@
  * - hide_closing_time: boolean passed through to JS via data attribute.
  */
 #}
-{% set classes = ['opening-hours__today'] %}
+{% set classes = ['opening-hours', 'opening-hours--today'] %}
 <div {{ attributes.addClass(classes) }}
      data-opening-hours-today
      data-hide-closing-time="{{ hide_closing_time ? '1' : '0' }}">
+     <div class="opening-hours__inner"></div>
 </div>

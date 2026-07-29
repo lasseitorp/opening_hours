@@ -12,26 +12,27 @@
         fetch(drupalSettings.openingHours.endpoint)
           .then(function (response) { return response.json(); })
           .then(function (data) {
-            el.innerHTML = '';
+            var inner = el.querySelector('.opening-hours__inner') || el;
+            inner.innerHTML = '';
 
             if (data.closed) {
               var closed = document.createElement('span');
               closed.className = 'opening-hours__text--closed';
               closed.textContent = strings.closed;
-              el.appendChild(closed);
+              inner.appendChild(closed);
             }
             else {
               var label = document.createElement('span');
               label.className = 'opening-hours__text';
               label.textContent = (hideClosingTime ? strings.openTodayFrom : strings.openToday) + ':';
-              el.appendChild(label);
+              inner.appendChild(label);
 
               var time = document.createElement('span');
               time.className = 'opening-hours__time';
               time.textContent = hideClosingTime
                 ? ' ' + data.opens
                 : ' ' + data.opens + ' - ' + data.closes;
-              el.appendChild(time);
+              inner.appendChild(time);
             }
           })
           .catch(function () {
