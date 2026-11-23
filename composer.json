@@ -1,0 +1,9 @@
+{
+    "name": "lasseitorp/opening_hours",
+    "description": "Creates blocks with opening hours by week or day or exceptional.",
+    "type": "drupal-custom-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "drupal/core": "^8.8 || ^9 || ^10 || ^11"
+    }
+}
