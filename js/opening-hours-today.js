@@ -9,7 +9,8 @@
         var hideClosingTime = el.dataset.hideClosingTime === '1';
         var strings = drupalSettings.openingHours.strings;
 
-        fetch(drupalSettings.openingHours.endpoint)
+        // Skip copies that browsers stored while this was cached until midnight.
+        fetch(drupalSettings.openingHours.endpoint, { cache: 'no-cache' })
           .then(function (response) { return response.json(); })
           .then(function (data) {
             var inner = el.querySelector('.opening-hours__inner') || el;

@@ -2,10 +2,11 @@
 
 namespace Drupal\opening_hours\Controller;
 
+use Drupal\Core\Cache\CacheableJsonResponse;
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\opening_hours\OpeningHoursService;
 use Symfony\Component\DependencyInjection\ContainerInterface;
-use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Returns today's opening hours as JSON.
@@ -22,21 +23,33 @@ class TodayController extends ControllerBase {
     return new static($container->get('opening_hours.services'));
   }
 
-  public function today(): JsonResponse {
+  public function today(): CacheableJsonResponse {
     $hours = $this->openingHoursService->getHoursForDate(date('Y-m-d'));
+    $max_age = $this->openingHoursService->getMaxAgeUntilStartOfNextDay();
 
-    $response = new JsonResponse([
+    $response = new CacheableJsonResponse([
       'opens'  => $hours['opens'],
       'closes' => $hours['closes'],
       'closed' => (bool) $hours['closed'],
     ]);
 
-    // Allow Varnish/CDN to cache this response until midnight so it is
-    // served quickly, but expires independently of the page HTML.
-    $maxAge = $this->openingHoursService->getMaxAgeUntilStartOfNextDay();
-    $response->setMaxAge($maxAge);
-    $response->setSharedMaxAge($maxAge);
+    // The tags are cleared when hours are saved, which also purges Varnish.
+    $response->addCacheableDependency((new CacheableMetadata())
+      ->setCacheTags([
+        'config:opening_hours.settings',
+        'opening_hours_exceptional',
+        'opening_hours_schedule',
+      ])
+      ->setCacheMaxAge($max_age));
+
+    // Browsers can't be purged, so they must check for changes every time.
     $response->setPublic();
+    $response->setMaxAge(0);
+    $response->headers->addCacheControlDirective('must-revalidate');
+
+    // The internal page cache ignores max-age and only expires on this header.
+    // \DateTime, since Symfony in Drupal 8 doesn't accept \DateTimeImmutable.
+    $response->setExpires(new \DateTime('@' . (time() + $max_age)));
 
     return $response;
   }
