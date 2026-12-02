@@ -47,7 +47,8 @@ class OpeningHoursSettingsForm extends ConfigFormBase {
     $form['time_range']['minimum'] = [
       '#type' => 'select',
       '#title' => $this->t('Minimum'),
-      '#options' => $hour_options,
+      // 24 can only end a range.
+      '#options' => array_slice($hour_options, 0, 24, TRUE),
       '#default_value' => $time_range['minimum'] ?? 0,
       '#description' => $this->t('Earliest hour available in the time select lists.'),
     ];
@@ -57,7 +58,7 @@ class OpeningHoursSettingsForm extends ConfigFormBase {
       '#title' => $this->t('Maximum'),
       '#options' => $hour_options,
       '#default_value' => $time_range['maximum'] ?? 24,
-      '#description' => $this->t('Latest hour available in the time select lists.'),
+      '#description' => $this->t('Latest hour available in the time select lists. Choose an hour lower than the minimum for a range past midnight, e.g. 10 to 01.'),
     ];
 
     $form['time_range']['interval'] = [
@@ -82,8 +83,10 @@ class OpeningHoursSettingsForm extends ConfigFormBase {
     $min = (int) $form_state->getValue(['time_range', 'minimum']);
     $max = (int) $form_state->getValue(['time_range', 'maximum']);
 
-    if ($min >= $max) {
-      $form_state->setErrorByName('time_range][maximum', $this->t('Maximum must be greater than minimum.'));
+    // A maximum lower than the minimum runs past midnight, so only an empty
+    // range is invalid.
+    if ($min === $max) {
+      $form_state->setErrorByName('time_range][maximum', $this->t('Maximum must be different from minimum.'));
     }
   }
 

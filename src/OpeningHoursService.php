@@ -45,6 +45,9 @@ class OpeningHoursService {
   /**
    * Returns an array with a set minute interval.
    *
+   * A maximum lower than the minimum is a range that runs past midnight
+   * (e.g. 10 to 1 gives 10:00 … 23:45, 00:00 … 01:00), in that order.
+   *
    * @param int $minute_interval
    *   Interval in minutes (e.g. 15 for 00:00, 00:15, 00:30, 00:45).
    *
@@ -59,16 +62,20 @@ class OpeningHoursService {
     $max_hour = (int) ($time_range['maximum'] ?? 24);
     $interval = $minute_interval ?? (int) ($time_range['interval'] ?? 15);
 
+    $hours = $max_hour >= $min_hour
+      ? range($min_hour, $max_hour)
+      : array_merge(range($min_hour, 23), range(0, $max_hour));
+    $last_hour_index = array_key_last($hours);
+
     $openhours_intervals = [];
     $steps_per_hour = (int) (60 / $interval);
 
-    for ($hour = $min_hour; $hour <= $max_hour; $hour++) {
-      for ($minute = 0; $minute < $steps_per_hour; $minute++) {
-        $time = sprintf('%02d', $hour) . ':' . sprintf('%02d', $minute * $interval);
+    foreach ($hours as $index => $hour) {
+      // The last hour only gets its full hour (e.g. 01:00, not 01:15).
+      $steps = $index === $last_hour_index ? 1 : $steps_per_hour;
+      for ($step = 0; $step < $steps; $step++) {
+        $time = sprintf('%02d:%02d', $hour, $step * $interval);
         $openhours_intervals[$time] = $time;
-        if ($hour == $max_hour) {
-          break 2;
-        }
       }
     }
     return $openhours_intervals;

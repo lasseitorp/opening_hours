@@ -293,8 +293,8 @@ msgstr "Tidigaste timme tillgänglig i tidsvalslistorna."
 msgid "Maximum"
 msgstr "Maximum"
 
-msgid "Latest hour available in the time select lists."
-msgstr "Senaste timme tillgänglig i tidsvalslistorna."
+msgid "Latest hour available in the time select lists. Choose an hour lower than the minimum for a range past midnight, e.g. 10 to 01."
+msgstr "Senaste timme tillgänglig i tidsvalslistorna. Välj en timme lägre än minimum för ett intervall över midnatt, t.ex. 10 till 01."
 
 msgid "Interval"
 msgstr "Intervall"
@@ -311,5 +311,5 @@ msgstr "60 minuter"
 msgid "Time step granularity in minutes."
 msgstr "Tidssteg i minuter."
 
-msgid "Maximum must be greater than minimum."
-msgstr "Maximum måste vara större än minimum."
+msgid "Maximum must be different from minimum."
+msgstr "Maximum måste skilja sig från minimum."

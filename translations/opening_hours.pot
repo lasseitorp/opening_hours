@@ -296,7 +296,7 @@ msgstr ""
 msgid "Maximum"
 msgstr ""
 
-msgid "Latest hour available in the time select lists."
+msgid "Latest hour available in the time select lists. Choose an hour lower than the minimum for a range past midnight, e.g. 10 to 01."
 msgstr ""
 
 msgid "Interval"
@@ -314,5 +314,5 @@ msgstr ""
 msgid "Time step granularity in minutes."
 msgstr ""
 
-msgid "Maximum must be greater than minimum."
+msgid "Maximum must be different from minimum."
 msgstr ""
