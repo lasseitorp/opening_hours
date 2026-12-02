@@ -24,8 +24,9 @@ class TodayController extends ControllerBase {
   }
 
   public function today(): CacheableJsonResponse {
-    $hours = $this->openingHoursService->getHoursForDate(date('Y-m-d'));
-    $max_age = $this->openingHoursService->getMaxAgeUntilStartOfNextDay();
+    // Includes yesterday's hours while they run past midnight.
+    $hours = $this->openingHoursService->getCurrentHours();
+    $max_age = $hours['max_age'];
 
     $response = new CacheableJsonResponse([
       'opens'  => $hours['opens'],

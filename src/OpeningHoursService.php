@@ -156,6 +156,39 @@ class OpeningHoursService {
   }
 
   /**
+   * Returns the opening hours in effect now.
+   *
+   * Hours that close past midnight (e.g. 10:00 - 01:00) still apply after
+   * midnight, so at 00:30 on Saturday this returns Friday's hours.
+   *
+   * @param int|null $now
+   *   Unix timestamp, defaults to the current time.
+   *
+   * @return array
+   *   The keys of getHoursForDate(), plus 'date' (Y-m-d of the day whose
+   *   hours apply) and 'max_age' (seconds until the result can change).
+   */
+  public function getCurrentHours(?int $now = NULL): array {
+    $now ??= time();
+    $today = date('Y-m-d', $now);
+    $yesterday = date('Y-m-d', strtotime($today . ' -1 day'));
+
+    $previous = $this->getHoursForDate($yesterday);
+    if (!$previous['closed'] && $previous['closes'] < $previous['opens'] && date('H:i', $now) < $previous['closes']) {
+      return $previous + [
+        'date' => $yesterday,
+        'max_age' => strtotime($today . ' ' . $previous['closes']) - $now,
+      ];
+    }
+
+    return $this->getHoursForDate($today) + [
+      'date' => $today,
+      // At midnight today's hours may still apply, but must be checked again.
+      'max_age' => strtotime($today . ' +1 day') - $now,
+    ];
+  }
+
+  /**
    * Returns the number of seconds until midnight (start of next day).
    *
    * Used to set a cache max-age so today-specific blocks expire at day rollover.
