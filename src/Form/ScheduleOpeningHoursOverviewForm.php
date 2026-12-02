@@ -1,24 +1,32 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\opening_hours\Form;
 
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Cache\Cache;
+use Drupal\Core\Database\Connection;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Link;
 use Drupal\Core\Render\Markup;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
-use Drupal\Component\Utility\Html;
 
 /**
  * Overview form for date-range schedules (list, edit link, delete).
  */
-class ScheduleOpeningHoursOverviewForm extends FormBase {
+final class ScheduleOpeningHoursOverviewForm extends FormBase {
+
+  public function __construct(
+    protected Connection $database,
+  ) {}
 
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'schedule_opening_hours_overview_form';
   }
 
@@ -30,10 +38,10 @@ class ScheduleOpeningHoursOverviewForm extends FormBase {
    * @param string $end_date
    *   End date Y-m-d.
    *
-   * @return string
+   * @return \Drupal\Core\StringTranslation\TranslatableMarkup
    *   Translated status.
    */
-  protected function getScheduleStatus($start_date, $end_date) {
+  protected function getScheduleStatus(string $start_date, string $end_date): TranslatableMarkup {
     $today = date('Y-m-d');
     if ($today >= $start_date && $today <= $end_date) {
       return $this->t('Active');
@@ -55,24 +63,20 @@ class ScheduleOpeningHoursOverviewForm extends FormBase {
    * @return bool
    *   TRUE if this schedule overlaps at least one other.
    */
-  protected function scheduleOverlaps($schedule, array $all_schedules) {
-    foreach ($all_schedules as $other) {
-      if ((int) $other->id === (int) $schedule->id) {
-        continue;
-      }
-      if ($schedule->start_date <= $other->end_date && $schedule->end_date >= $other->start_date) {
-        return TRUE;
-      }
-    }
-    return FALSE;
+  protected function scheduleOverlaps(object $schedule, array $all_schedules): bool {
+    return array_any(
+      $all_schedules,
+      static fn (object $other): bool => (int) $other->id !== (int) $schedule->id
+        && $schedule->start_date <= $other->end_date
+        && $schedule->end_date >= $other->start_date,
+    );
   }
 
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
-    $database = \Drupal::database();
-    $rows = $database->select('opening_hours_schedule', 's')
+  public function buildForm(array $form, FormStateInterface $form_state): array {
+    $rows = $this->database->select('opening_hours_schedule', 's')
       ->fields('s', ['id', 'label', 'start_date', 'end_date', 'weight'])
       ->orderBy('s.start_date', 'DESC')
       ->execute()
@@ -89,7 +93,7 @@ class ScheduleOpeningHoursOverviewForm extends FormBase {
     $options = [];
     foreach ($rows as $row) {
       $overlaps = $this->scheduleOverlaps($row, $rows);
-      $label_raw = $row->label ?: $this->t('—');
+      $label_raw = (string) ($row->label ?: $this->t('—'));
       $title_attr = $overlaps ? ' title="' . Html::escape($this->t('This date range overlaps another schedule. When ranges overlap, the schedule with the higher weight is used.')->render()) . '"' : '';
       $start_content = $overlaps
         ? '<span class="schedule-overlap-dates"' . $title_attr . '>' . Html::escape($row->start_date) . '</span>'
@@ -134,27 +138,20 @@ class ScheduleOpeningHoursOverviewForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function validateForm(array &$form, FormStateInterface $form_state) {}
-
-  /**
-   * {@inheritdoc}
-   */
-  public function submitForm(array &$form, FormStateInterface $form_state) {
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
     $selected = $form_state->getValue('table');
     if (!is_array($selected)) {
       return;
     }
 
-    $database = \Drupal::database();
-    foreach ($selected as $id => $checked) {
-      if ($checked && $id > 0) {
-        $database->delete('opening_hours_schedule_day')
-          ->condition('schedule_id', $id)
-          ->execute();
-        $database->delete('opening_hours_schedule')
-          ->condition('id', $id)
-          ->execute();
-      }
+    $ids = array_keys(array_filter($selected, static fn ($checked, $id): bool => $checked && $id > 0, ARRAY_FILTER_USE_BOTH));
+    if ($ids) {
+      $this->database->delete('opening_hours_schedule_day')
+        ->condition('schedule_id', $ids, 'IN')
+        ->execute();
+      $this->database->delete('opening_hours_schedule')
+        ->condition('id', $ids, 'IN')
+        ->execute();
     }
     Cache::invalidateTags(['opening_hours_schedule']);
     $this->messenger()->addStatus($this->t('Selected schedules have been deleted.'));

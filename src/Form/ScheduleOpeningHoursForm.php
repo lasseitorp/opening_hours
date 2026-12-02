@@ -1,102 +1,42 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\opening_hours\Form;
 
 use Drupal\Core\Cache\Cache;
-use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\opening_hours\OpeningHoursService;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Form to add or edit a date-range schedule (batch).
  */
-class ScheduleOpeningHoursForm extends FormBase {
+final class ScheduleOpeningHoursForm extends FormBase {
 
-  /**
-   * The opening hours service.
-   *
-   * @var \Drupal\opening_hours\OpeningHoursService
-   */
-  protected $openingHoursService;
-
-  /**
-   * The config factory.
-   *
-   * @var \Drupal\Core\Config\ConfigFactoryInterface
-   */
-  protected $configFactory;
-
-  /**
-   * The database connection.
-   *
-   * @var \Drupal\Core\Database\Connection
-   */
-  protected $database;
-
-  /**
-   * The current route match.
-   *
-   * @var \Drupal\Core\Routing\RouteMatchInterface
-   */
-  protected $routeMatch;
-
-  /**
-   * Constructs the form.
-   *
-   * @param \Drupal\opening_hours\OpeningHoursService $opening_hours_service
-   *   The opening hours service.
-   * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
-   *   The config factory.
-   * @param \Drupal\Core\Database\Connection $database
-   *   The database connection.
-   * @param \Drupal\Core\Routing\RouteMatchInterface $route_match
-   *   The current route match.
-   */
   public function __construct(
-    OpeningHoursService $opening_hours_service,
-    ConfigFactoryInterface $config_factory,
-    Connection $database,
-    RouteMatchInterface $route_match
-  ) {
-    $this->openingHoursService = $opening_hours_service;
-    $this->configFactory = $config_factory;
-    $this->database = $database;
-    $this->routeMatch = $route_match;
-  }
+    protected OpeningHoursService $openingHoursService,
+    protected Connection $database,
+  ) {}
 
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container) {
-    return new static(
-      $container->get('opening_hours.services'),
-      $container->get('config.factory'),
-      $container->get('database'),
-      $container->get('current_route_match')
-    );
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'schedule_opening_hours_form';
   }
 
   /**
    * Loads schedule and day data for editing.
    *
-   * @param int $id
-   *   Schedule id.
+   * @param int|string $id
+   *   Schedule id, as a route parameter or form value.
    *
    * @return array
    *   ['schedule' => object, 'days' => [day_index => row, ...]].
    */
-  protected function loadSchedule($id) {
+  protected function loadSchedule(int|string $id): array {
     $schedule = $this->database->select('opening_hours_schedule', 's')
       ->fields('s', ['id', 'label', 'start_date', 'end_date', 'weight'])
       ->condition('s.id', $id, '=')
@@ -123,8 +63,8 @@ class ScheduleOpeningHoursForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
-    $id = $this->routeMatch->getParameter('id');
+  public function buildForm(array $form, FormStateInterface $form_state): array {
+    $id = $this->getRouteMatch()->getParameter('id');
     $is_edit = $id !== NULL;
     $schedule_data = $is_edit ? $this->loadSchedule($id) : ['schedule' => NULL, 'days' => []];
 
@@ -249,8 +189,8 @@ class ScheduleOpeningHoursForm extends FormBase {
   /**
    * Submit handler for "Copy from default hours".
    */
-  public function copyFromDefaultSubmit(array &$form, FormStateInterface $form_state) {
-    $settings = $this->configFactory->get('opening_hours.settings')->get('settings') ?? [];
+  public function copyFromDefaultSubmit(array &$form, FormStateInterface $form_state): void {
+    $settings = $this->configFactory()->get('opening_hours.settings')->get('settings') ?? [];
     for ($day_idx = 0; $day_idx < 7; $day_idx++) {
       $day_settings = $settings['day' . $day_idx] ?? [];
       $form_state->setValue(
@@ -268,7 +208,7 @@ class ScheduleOpeningHoursForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function validateForm(array &$form, FormStateInterface $form_state) {
+  public function validateForm(array &$form, FormStateInterface $form_state): void {
     $start = $form_state->getValue(['schedule', 'start_date']);
     $end = $form_state->getValue(['schedule', 'end_date']);
     if ($start && $end && $end < $start) {
@@ -286,7 +226,7 @@ class ScheduleOpeningHoursForm extends FormBase {
       $query->condition('s.id', $id, '<>');
     }
     $overlaps = $query->execute()->fetchAll();
-    if (!empty($overlaps)) {
+    if ($overlaps) {
       $this->messenger()->addWarning($this->t('This date range overlaps with another schedule. When ranges overlap, the schedule with the higher weight is used.'));
     }
   }
@@ -294,7 +234,7 @@ class ScheduleOpeningHoursForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function submitForm(array &$form, FormStateInterface $form_state) {
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
     $schedule_values = $form_state->getValue('schedule');
     $settings_values = $form_state->getValue('settings');
 
@@ -343,14 +283,8 @@ class ScheduleOpeningHoursForm extends FormBase {
 
     Cache::invalidateTags(['opening_hours_schedule']);
 
-    if ($is_edit) {
-      $this->messenger()->addStatus($this->t('Schedule has been updated.'));
-      $form_state->setRedirect('opening_hours.schedules');
-    }
-    else {
-      $this->messenger()->addStatus($this->t('Schedule has been added.'));
-      $form_state->setRedirect('opening_hours.schedules');
-    }
+    $this->messenger()->addStatus($is_edit ? $this->t('Schedule has been updated.') : $this->t('Schedule has been added.'));
+    $form_state->setRedirect('opening_hours.schedules');
   }
 
 }

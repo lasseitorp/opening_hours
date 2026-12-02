@@ -1,9 +1,10 @@
 services:
+  _defaults:
+    autowire: true
+
   opening_hours.services:
     class: Drupal\opening_hours\OpeningHoursService
-    arguments:
-      - "@database"
-      - "@config.factory"
+  Drupal\opening_hours\OpeningHoursService: '@opening_hours.services'
 
   opening_hours.help_redirect_subscriber:
     class: Drupal\opening_hours\EventSubscriber\HelpPageRedirectSubscriber
@@ -12,6 +13,7 @@ services:
       - "@router.no_access_checks"
     tags:
       - { name: event_subscriber }
+
   cache_context.day:
     class: Drupal\opening_hours\Cache\DayContext
     tags:

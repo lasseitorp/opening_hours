@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * Install, update and uninstall functions for the Opening Hours module.
@@ -8,7 +10,7 @@
 /**
  * Implements hook_schema().
  */
-function opening_hours_schema() {
+function opening_hours_schema(): array {
   $schema['opening_hours_exceptional'] = [
     'description' => 'Stores exceptional opening hours',
     'fields' => [
@@ -149,7 +151,7 @@ function opening_hours_schema() {
 /**
  * Change 'closed' column from varchar to int for consistency.
  */
-function opening_hours_update_9001() {
+function opening_hours_update_9001(): void {
   $schema = \Drupal::database()->schema();
   $field_spec = [
     'type' => 'int',
@@ -164,7 +166,7 @@ function opening_hours_update_9001() {
 /**
  * Add opening_hours_schedule and opening_hours_schedule_day tables.
  */
-function opening_hours_update_9002() {
+function opening_hours_update_9002(): void {
   $schema = \Drupal::database()->schema();
   $schema_definitions = opening_hours_schema();
   if (!$schema->tableExists('opening_hours_schedule')) {

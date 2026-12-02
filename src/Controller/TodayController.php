@@ -1,27 +1,22 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\opening_hours\Controller;
 
 use Drupal\Core\Cache\CacheableJsonResponse;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\opening_hours\OpeningHoursService;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Returns today's opening hours as JSON.
  */
-class TodayController extends ControllerBase {
+final class TodayController extends ControllerBase {
 
-  protected OpeningHoursService $openingHoursService;
-
-  public function __construct(OpeningHoursService $openingHoursService) {
-    $this->openingHoursService = $openingHoursService;
-  }
-
-  public static function create(ContainerInterface $container) {
-    return new static($container->get('opening_hours.services'));
-  }
+  public function __construct(
+    private readonly OpeningHoursService $openingHoursService,
+  ) {}
 
   public function today(): CacheableJsonResponse {
     // Includes yesterday's hours while they run past midnight.
@@ -35,7 +30,7 @@ class TodayController extends ControllerBase {
     ]);
 
     // The tags are cleared when hours are saved, which also purges Varnish.
-    $response->addCacheableDependency((new CacheableMetadata())
+    $response->addCacheableDependency(new CacheableMetadata()
       ->setCacheTags([
         'config:opening_hours.settings',
         'opening_hours_exceptional',
@@ -49,8 +44,7 @@ class TodayController extends ControllerBase {
     $response->headers->addCacheControlDirective('must-revalidate');
 
     // The internal page cache ignores max-age and only expires on this header.
-    // \DateTime, since Symfony in Drupal 8 doesn't accept \DateTimeImmutable.
-    $response->setExpires(new \DateTime('@' . (time() + $max_age)));
+    $response->setExpires(new \DateTimeImmutable('@' . (time() + $max_age)));
 
     return $response;
   }

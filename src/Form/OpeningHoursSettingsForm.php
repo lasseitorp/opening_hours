@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\opening_hours\Form;
 
 use Drupal\Core\Form\ConfigFormBase;
@@ -8,34 +10,30 @@ use Drupal\Core\Form\FormStateInterface;
 /**
  * Settings form for Opening Hours time range configuration.
  */
-class OpeningHoursSettingsForm extends ConfigFormBase {
+final class OpeningHoursSettingsForm extends ConfigFormBase {
 
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'opening_hours_settings_form';
   }
 
   /**
    * {@inheritdoc}
    */
-  protected function getEditableConfigNames() {
+  protected function getEditableConfigNames(): array {
     return ['opening_hours.settings'];
   }
 
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     $config = $this->config('opening_hours.settings');
     $time_range = $config->get('time_range') ?? [];
 
-    $hour_options = [];
-    for ($i = 0; $i <= 24; $i++) {
-      $label = sprintf('%02d', $i);
-      $hour_options[$i] = $label;
-    }
+    $hour_options = array_map(static fn (int $hour): string => sprintf('%02d', $hour), range(0, 24));
 
     $form['time_range'] = [
       '#type' => 'fieldset',
@@ -79,7 +77,7 @@ class OpeningHoursSettingsForm extends ConfigFormBase {
   /**
    * {@inheritdoc}
    */
-  public function validateForm(array &$form, FormStateInterface $form_state) {
+  public function validateForm(array &$form, FormStateInterface $form_state): void {
     $min = (int) $form_state->getValue(['time_range', 'minimum']);
     $max = (int) $form_state->getValue(['time_range', 'maximum']);
 
@@ -93,7 +91,7 @@ class OpeningHoursSettingsForm extends ConfigFormBase {
   /**
    * {@inheritdoc}
    */
-  public function submitForm(array &$form, FormStateInterface $form_state) {
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
     $this->config('opening_hours.settings')
       ->set('time_range', [
         'minimum' => (int) $form_state->getValue(['time_range', 'minimum']),

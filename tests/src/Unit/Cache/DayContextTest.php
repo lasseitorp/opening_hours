@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\Tests\opening_hours\Unit\Cache;
 
 use Drupal\opening_hours\Cache\DayContext;

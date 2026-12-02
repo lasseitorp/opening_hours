@@ -1,189 +1,144 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\opening_hours\Form\RegularOpeningHoursForm.
- */
+declare(strict_types=1);
+
 namespace Drupal\opening_hours\Form;
 
+use Drupal\Core\Ajax\AjaxResponse;
+use Drupal\Core\Ajax\ReplaceCommand;
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\TypedConfigManagerInterface;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\opening_hours\OpeningHoursService;
-use Symfony\Component\DependencyInjection\ContainerInterface;
-use Drupal\Core\Config\ConfigFactoryInterface;
-use Drupal\Core\Config\TypedConfigManagerInterface;
-use Drupal\Core\Ajax\AjaxResponse;
-use Drupal\Core\Ajax\ReplaceCommand;
 
 /**
  * Regular Opening Hours Form.
  */
-class RegularOpeningHoursForm extends ConfigFormBase {
+final class RegularOpeningHoursForm extends ConfigFormBase {
 
-  /**
-   * The Opening Hours Service.
-   *
-   * @var \Drupal\opening_hours\OpeningHoursService
-   */
-  protected $openingHoursService;
-
-  /**
-   * The Drupal configuration factory.
-   *
-   * @var \Drupal\Core\Config\ConfigFactoryInterface
-   */
-  protected $configFactory;
-
-  /**
-   * Constructs a new RegularOpeningHoursForm.
-   *
-   * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
-   *   The configuration factory.
-   * @param \Drupal\Core\Config\TypedConfigManagerInterface $typedConfigManager
-   *   The typed config manager.
-   * @param \Drupal\opening_hours\OpeningHoursService $openingHoursService
-   *   The opening hours service.
-   */
   public function __construct(
     ConfigFactoryInterface $config_factory,
-    TypedConfigManagerInterface $typedConfigManager,
-    OpeningHoursService $openingHoursService,
+    TypedConfigManagerInterface $typed_config_manager,
+    protected OpeningHoursService $openingHoursService,
   ) {
-    parent::__construct($config_factory, $typedConfigManager);
-    $this->openingHoursService = $openingHoursService;
-    $this->configFactory = $config_factory;
+    parent::__construct($config_factory, $typed_config_manager);
   }
 
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container) {
-    return new static(
-      $container->get('config.factory'),
-      $container->get('config.typed'),
-      $container->get('opening_hours.services')
-    );
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'regular_opening_hours_form';
   }
 
   /**
    * {@inheritdoc}
    */
-  protected function getEditableConfigNames() {
-    return [
-      'opening_hours.settings',
-    ];
+  protected function getEditableConfigNames(): array {
+    return ['opening_hours.settings'];
   }
 
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
-    $settings = $this->configFactory->get('opening_hours.settings')->get('settings') ?? [];
+  public function buildForm(array $form, FormStateInterface $form_state): array {
+    $settings = $this->configFactory()->get('opening_hours.settings')->get('settings') ?? [];
     $openhours_intervals = $this->openingHoursService->openingHoursTimeList();
 
     $form['#prefix'] = '<div id="regular-opening-hours">';
     $form['#suffix'] = '</div>';
+    $form['#tree'] = TRUE;
 
-    $form['#tree'] = true;
-    $form['settings'] =[
+    $form['settings'] = [
+      '#type' => 'fieldset',
+      '#title' => $this->t('Regular open hours'),
+      '#description' => $this->t('Enter the regular open hours'),
+    ];
+
+    $days = [
+      $this->t('Monday'),
+      $this->t('Tuesday'),
+      $this->t('Wednesday'),
+      $this->t('Thursday'),
+      $this->t('Friday'),
+      $this->t('Saturday'),
+      $this->t('Sunday'),
+    ];
+
+    foreach ($days as $day_idx => $day_label) {
+      $day_key = 'day' . $day_idx;
+      $prefix = 'day-' . $day_idx;
+      $day_settings = $settings[$day_key] ?? [];
+
+      // The submitted value wins over the saved one during Ajax rebuilds.
+      $closed_parents = ['settings', $day_key, $prefix . '-closed'];
+      $closed = $form_state->hasValue($closed_parents)
+        ? $form_state->getValue($closed_parents) == TRUE
+        : (bool) ($day_settings[$prefix . '-closed'] ?? FALSE);
+
+      $form['settings'][$day_key] = [
         '#type' => 'fieldset',
-        '#title' => $this->t('Regular open hours'),
-        '#description' => $this->t('Enter the regular open hours')
-    ];
-    
-    $days =[
-        t('Monday'),
-        t('Tuesday'),
-        t('Wednesday'),
-        t('Thursday'),
-        t('Friday'),
-        t('Saturday'),
-        t('Sunday'),
-    ];
-
-    
-    
-      for($day_idx = 0; $day_idx < 7; $day_idx++) {
-        $form['settings']['day' . $day_idx] = [
-          '#type' => 'fieldset',
-          '#title' => $days[$day_idx],
-          '#attributes' => [
-            'class' => [
-              'container-inline',
-            ],
+        '#title' => $day_label,
+        '#attributes' => [
+          'class' => ['container-inline'],
         ],
-          '#prefix' => '<div id="week-day-' . $day_idx . '">',
-          '#suffix' => '</div>',
-        ];
+        '#prefix' => '<div id="week-day-' . $day_idx . '">',
+        '#suffix' => '</div>',
+      ];
 
-        $form['settings']['day' . $day_idx]['day-' . $day_idx . '-opens'] = [
-            '#type' => 'select',
-            '#title' => $this->t('Opens'),
-            '#options' => $openhours_intervals,
-            '#default_value' => $settings['day' . $day_idx]['day-' . $day_idx . '-opens'] ?? '11:00',
-        ];
+      $form['settings'][$day_key][$prefix . '-opens'] = [
+        '#type' => 'select',
+        '#title' => $this->t('Opens'),
+        '#options' => $openhours_intervals,
+        '#default_value' => $day_settings[$prefix . '-opens'] ?? '11:00',
+        '#disabled' => $closed,
+      ];
 
-        $form['settings']['day' . $day_idx]['day-' . $day_idx . '-closes'] = [
-            '#type' => 'select',
-            '#title' => $this->t('Closes'),
-            '#options' => $openhours_intervals,
-            '#default_value' => $settings['day' . $day_idx]['day-' . $day_idx . '-closes'] ?? '23:00',
-        ];
-  
+      $form['settings'][$day_key][$prefix . '-closes'] = [
+        '#type' => 'select',
+        '#title' => $this->t('Closes'),
+        '#options' => $openhours_intervals,
+        '#default_value' => $day_settings[$prefix . '-closes'] ?? '23:00',
+        '#disabled' => $closed,
+      ];
 
-        $day_settings = $settings['day' . $day_idx] ?? [];
-        if (($form_state->hasValue(['settings', 'day' . $day_idx, 'day-' . $day_idx . '-closed']) &&
-            $form_state->getValue(['settings', 'day' . $day_idx, 'day-' . $day_idx . '-closed']) == TRUE) ||
-            (!$form_state->hasValue(['settings', 'day' . $day_idx, 'day-' . $day_idx . '-closed']) &&
-            ($day_settings['day-' . $day_idx . '-closed'] ?? FALSE))) {
-            $form['settings']['day' . $day_idx]['day-' . $day_idx . '-closes']['#disabled'] = TRUE;
-            $form['settings']['day' . $day_idx]['day-' . $day_idx . '-opens']['#disabled'] = TRUE;
-        }
-
-        $form['settings']['day' . $day_idx]['day-' . $day_idx . '-closed'] = [
-            '#type' => 'checkbox',
-            '#title' => $this->t('Closed'),
-            '#default_value' => $settings['day' . $day_idx]['day-' . $day_idx . '-closed'] ?? FALSE,
-            '#ajax' => [
-                'event' => 'change',
-                'callback' => '::ajaxCallback',
-                'wrapper' => 'week-day-' . $day_idx,
-            ],
-        ];
+      $form['settings'][$day_key][$prefix . '-closed'] = [
+        '#type' => 'checkbox',
+        '#title' => $this->t('Closed'),
+        '#default_value' => $day_settings[$prefix . '-closed'] ?? FALSE,
+        '#ajax' => [
+          'event' => 'change',
+          'callback' => '::ajaxCallback',
+          'wrapper' => 'week-day-' . $day_idx,
+        ],
+      ];
     }
+
     return parent::buildForm($form, $form_state);
   }
 
   /**
    * {@inheritdoc}
    */
-  public function validateForm(array &$form, FormStateInterface $form_state) {}
+  public function validateForm(array &$form, FormStateInterface $form_state): void {}
 
   /**
    * {@inheritdoc}
    */
-  public function submitForm(array &$form, FormStateInterface $form_state) {
-    $form_value = $form_state->getValue('settings');
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
     $this->config('opening_hours.settings')
-      ->set('settings', $form_value)
+      ->set('settings', $form_state->getValue('settings'))
       ->save();
     parent::submitForm($form, $form_state);
   }
 
   /**
-   * Ajax callback
+   * Ajax callback: replaces the form when a "Closed" checkbox changes.
    */
-  public function ajaxCallback(array &$form, FormStateInterface $form_state) {
-    $response = new AjaxResponse();
-    $response->addCommand(new ReplaceCommand('#regular-opening-hours', $form));  
-    return $response;  
+  public function ajaxCallback(array &$form, FormStateInterface $form_state): AjaxResponse {
+    return new AjaxResponse()
+      ->addCommand(new ReplaceCommand('#regular-opening-hours', $form));
   }
 
 }

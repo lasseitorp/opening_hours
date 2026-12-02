@@ -1,9 +1,6 @@
 <?php
 
-/**
- * @file
- * Contains \Drupal\opening_hours\OpeningHoursService.
- */
+declare(strict_types=1);
 
 namespace Drupal\opening_hours;
 
@@ -15,32 +12,10 @@ use Drupal\Core\Database\Connection;
  */
 class OpeningHoursService {
 
-  /**
-   * The database connection.
-   *
-   * @var \Drupal\Core\Database\Connection
-   */
-  protected $database;
-
-  /**
-   * The config factory.
-   *
-   * @var \Drupal\Core\Config\ConfigFactoryInterface
-   */
-  protected $configFactory;
-
-  /**
-   * Constructs the Opening Hours Service.
-   *
-   * @param \Drupal\Core\Database\Connection $database
-   *   The database connection.
-   * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
-   *   The config factory.
-   */
-  public function __construct(Connection $database, ConfigFactoryInterface $config_factory) {
-    $this->database = $database;
-    $this->configFactory = $config_factory;
-  }
+  public function __construct(
+    protected readonly Connection $database,
+    protected readonly ConfigFactoryInterface $configFactory,
+  ) {}
 
   /**
    * Returns an array with a set minute interval.
@@ -48,13 +23,14 @@ class OpeningHoursService {
    * A maximum lower than the minimum is a range that runs past midnight
    * (e.g. 10 to 1 gives 10:00 … 23:45, 00:00 … 01:00), in that order.
    *
-   * @param int $minute_interval
-   *   Interval in minutes (e.g. 15 for 00:00, 00:15, 00:30, 00:45).
+   * @param int|null $minute_interval
+   *   Interval in minutes (e.g. 15 for 00:00, 00:15, 00:30, 00:45). Defaults
+   *   to the configured interval.
    *
-   * @return array
-   *   Associative array of time strings keyed by the same time string.
+   * @return array<string, string>
+   *   Time strings keyed by the same time string.
    */
-  public function openingHoursTimeList($minute_interval = NULL): array {
+  public function openingHoursTimeList(?int $minute_interval = NULL): array {
     $config = $this->configFactory->get('opening_hours.settings');
     $time_range = $config->get('time_range') ?? [];
 
@@ -225,4 +201,5 @@ class OpeningHoursService {
 
     return $row ?: NULL;
   }
+
 }

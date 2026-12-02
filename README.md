@@ -3,8 +3,9 @@
 A Drupal module for managing and displaying business opening hours. Configure a default weekly schedule, define date-range schedules for seasonal periods, and set single-day overrides. Place the results on your site using three configurable blocks.
 
 **Package:** Emotion  
-**Version:** 1.0.1  
-**Drupal compatibility:** ^8.8 || ^9 || ^10 || ^11
+**Version:** 2.0.0  
+**Drupal compatibility:** ^11.4 || ^12  
+**PHP:** 8.4 or later
 
 ## Features
 
@@ -12,7 +13,7 @@ A Drupal module for managing and displaying business opening hours. Configure a 
 - **Schedules** — Create date-range schedules (e.g. "Easter") with their own weekly hours. When ranges overlap, the schedule with the highest weight wins; ties are broken by the most recently created schedule.
 - **Exceptional overrides** — Override hours for individual dates (holidays, special events). Optional alias labels (e.g. "Christmas Eve") are supported.
 - **Three display blocks** — Show the regular week, today's hours, or upcoming exceptional dates.
-- **Configurable time pickers** — Control the minimum hour, maximum hour, and interval (15, 30, or 60 minutes) used in admin forms.
+- **Configurable time pickers** — Control the minimum hour, maximum hour, and interval (15, 30, or 60 minutes) used in admin forms. A maximum lower than the minimum runs past midnight (e.g. 10 to 01 for a restaurant open until 01:00).
 - **Translations** — Includes English and Swedish (sv) translation files.
 
 ## How hours are resolved
@@ -27,7 +28,7 @@ The `OpeningHoursService::getHoursForDate()` method implements this logic and is
 
 ## Installation
 
-1. Place the module in your Drupal `modules` directory (e.g. `modules/custom/opening_hours`).
+1. Require the module with Composer (`composer require lasseitorp/opening_hours`, with the GitHub repository added as a `vcs` repository), or place it in your Drupal `modules` directory (e.g. `modules/custom/opening_hours`).
 2. Enable the module:
 
    ```bash
@@ -56,7 +57,7 @@ Place blocks via **Structure → Block layout** (`/admin/structure/block`).
 | Block                         | Plugin ID           | Description                                                         |
 | ----------------------------- | ------------------- | ------------------------------------------------------------------- |
 | **Regular opening hours**     | `regular_block`     | Displays the default weekly schedule.                               |
-| **Opening hours today**       | `today_block`       | Displays today's resolved hours (exceptional → schedule → default). |
+| **Opening hours today**       | `today_block`       | Displays today's resolved hours (exceptional → schedule → default). After midnight it shows the previous day's hours until they close. |
 | **Exceptional opening hours** | `exceptional_block` | Lists upcoming exceptional dates from today onward.                 |
 
 ### Block configuration options
@@ -84,7 +85,7 @@ The **Regular opening hours** block additionally supports:
 
 ### Service
 
-Inject `opening_hours.services` to access `OpeningHoursService`:
+Inject `OpeningHoursService` (autowired by class, or by the service ID `opening_hours.services`):
 
 ```php
 /** @var \Drupal\opening_hours\OpeningHoursService $service */
@@ -93,6 +94,11 @@ $service = \Drupal::service('opening_hours.services');
 // Get resolved hours for a date.
 $hours = $service->getHoursForDate('2026-12-24');
 // Returns: ['opens' => '10:00', 'closes' => '14:00', 'closed' => FALSE, 'source' => 'exceptional']
+
+// Get the hours in effect now. Hours that close past midnight still apply
+// after midnight; 'date' is the day they belong to, 'max_age' the seconds
+// until the result can change.
+$current = $service->getCurrentHours();
 
 // Get the active schedule for a date, if any.
 $schedule = $service->getActiveScheduleForDate('2026-04-05');
@@ -103,9 +109,9 @@ $times = $service->openingHoursTimeList();
 
 ### Cache
 
-Blocks use appropriate cache tags (`config:opening_hours.settings`, `opening_hours_exceptional`, `opening_hours_schedule`). The **Opening hours today** and **Exceptional opening hours** blocks also use the custom `day` cache context, which invalidates cached output once per calendar day.
+Blocks use appropriate cache tags (`config:opening_hours.settings`, `opening_hours_exceptional`, `opening_hours_schedule`). The **Regular opening hours** and **Exceptional opening hours** blocks also use the custom `day` cache context, which invalidates cached output once per calendar day.
 
-The **Opening hours today** block loads its hours from `/opening-hours/today`. That response carries the same three tags, so saving hours clears it from Drupal's page cache and from any reverse proxy that is purged by cache tag. Browsers check for changes on every request (`max-age=0`), and the page cache copy expires at midnight.
+The **Opening hours today** block loads its hours from `/opening-hours/today`. That response carries the same three tags, so saving hours clears it from Drupal's page cache and from any reverse proxy that is purged by cache tag. Browsers check for changes on every request (`max-age=0`), and the page cache copy expires at midnight, or at the previous day's closing time while those hours run past midnight.
 
 ### Theme hooks
 

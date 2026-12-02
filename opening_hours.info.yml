@@ -1,8 +1,9 @@
 name: "Opening Hours"
 type: module
 description: "Creates blocks with opening hours by week or day or exceptional."
-core_version_requirement: ^8.8.0 || ^9 || ^10 || ^11
+core_version_requirement: ^11.4 || ^12
+php: 8.4
 package: "Emotion"
 configure: opening_hours.regular
-version: 1.0.3
+version: 2.0.0
 interface translation project: opening_hours

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\opening_hours\EventSubscriber;
 
 use Drupal\Core\Routing\RouteMatchInterface;
@@ -15,7 +17,7 @@ use Symfony\Component\Routing\RouterInterface;
  * The module uses a help topic instead of hook_help(); this subscriber
  * ensures /admin/help/opening_hours still works by redirecting to the topic.
  */
-class HelpPageRedirectSubscriber implements EventSubscriberInterface {
+final class HelpPageRedirectSubscriber implements EventSubscriberInterface {
 
   /**
    * Constructs the subscriber.
