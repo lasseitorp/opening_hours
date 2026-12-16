@@ -92,6 +92,13 @@ final class ExceptionalOpeningHoursForm extends FormBase {
       ],
     ];
 
+    $form['addform']['note'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Note'),
+      '#description' => $this->t('A short note shown under the date and time, e.g. "Lunch only"'),
+      '#maxlength' => 255,
+    ];
+
     $form['addform']['alias'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Alias'),
@@ -122,6 +129,7 @@ final class ExceptionalOpeningHoursForm extends FormBase {
       'closes' => $form_state->getValue('closes', '23:00'),
       'closed' => (int) $form_state->getValue('closed', 0),
       'alias' => $form_state->getValue('alias', ''),
+      'note' => $form_state->getValue('note', ''),
     ];
 
     $this->database->merge('opening_hours_exceptional')

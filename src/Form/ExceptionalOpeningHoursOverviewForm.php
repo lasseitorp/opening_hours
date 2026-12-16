@@ -30,7 +30,7 @@ final class ExceptionalOpeningHoursOverviewForm extends FormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $rows = $this->database->select('opening_hours_exceptional', 'e')
-      ->fields('e', ['id', 'date', 'opens', 'closes', 'closed', 'alias'])
+      ->fields('e', ['id', 'date', 'opens', 'closes', 'closed', 'alias', 'note'])
       ->condition('e.date', date('Y-m-d'), '>=')
       ->orderBy('e.date', 'ASC')
       ->execute()
@@ -47,6 +47,7 @@ final class ExceptionalOpeningHoursOverviewForm extends FormBase {
         'closes' => $closed ? '-' : $row->closes,
         'closed' => $closed ? $closed_label : '-',
         'alias' => $row->alias,
+        'note' => $row->note,
       ];
     }
 
@@ -58,6 +59,7 @@ final class ExceptionalOpeningHoursOverviewForm extends FormBase {
         'opens' => $this->t('Opens'),
         'closes' => $this->t('Closes'),
         'closed' => $closed_label,
+        'note' => $this->t('Note'),
       ],
       '#options' => $options,
       '#empty' => $this->t('No future exceptional dates found'),

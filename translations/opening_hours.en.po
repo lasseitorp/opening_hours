@@ -149,6 +149,12 @@ msgstr "Add an exceptional date"
 msgid "Datum"
 msgstr "Date"
 
+msgid "Note"
+msgstr "Note"
+
+msgid "A short note shown under the date and time, e.g. \"Lunch only\""
+msgstr "A short note shown under the date and time, e.g. \"Lunch only\""
+
 msgid "Alias"
 msgstr "Alias"
 

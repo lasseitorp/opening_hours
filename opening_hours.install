@@ -50,6 +50,11 @@ function opening_hours_schema(): array {
         'length' => 60,
         'description' => 'Stores an alias for this date',
       ],
+      'note' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'description' => 'A note shown under the date and time.',
+      ],
     ],
     'primary key' => ['id'],
     'unique keys' => [
@@ -174,5 +179,15 @@ function opening_hours_update_9002(): void {
   }
   if (!$schema->tableExists('opening_hours_schedule_day')) {
     $schema->createTable('opening_hours_schedule_day', $schema_definitions['opening_hours_schedule_day']);
+  }
+}
+
+/**
+ * Add a note column to opening_hours_exceptional.
+ */
+function opening_hours_update_9003(): void {
+  $schema = \Drupal::database()->schema();
+  if (!$schema->fieldExists('opening_hours_exceptional', 'note')) {
+    $schema->addField('opening_hours_exceptional', 'note', opening_hours_schema()['opening_hours_exceptional']['fields']['note']);
   }
 }

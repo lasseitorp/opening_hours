@@ -149,6 +149,12 @@ msgstr "Lägg till ett avvikande datum"
 msgid "Datum"
 msgstr "Datum"
 
+msgid "Note"
+msgstr "Anteckning"
+
+msgid "A short note shown under the date and time, e.g. \"Lunch only\""
+msgstr "En kort anteckning som visas under datum och tid, t.ex. \"Endast lunch\""
+
 msgid "Alias"
 msgstr "Alias"
 

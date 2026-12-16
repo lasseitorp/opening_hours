@@ -95,7 +95,7 @@ final class ExceptionalBlock extends BlockBase implements ContainerFactoryPlugin
    */
   public function build(): array {
     $rows = $this->database->select('opening_hours_exceptional', 'e')
-      ->fields('e', ['id', 'date', 'opens', 'closes', 'closed', 'alias'])
+      ->fields('e', ['id', 'date', 'opens', 'closes', 'closed', 'alias', 'note'])
       ->condition('e.date', date('Y-m-d'), '>=')
       ->orderBy('e.date', 'ASC')
       ->execute()
@@ -104,6 +104,7 @@ final class ExceptionalBlock extends BlockBase implements ContainerFactoryPlugin
     $items = array_map(static fn (object $row): array => [
       'date' => $row->date,
       'alias' => $row->alias,
+      'note' => $row->note,
       'closed' => $row->closed,
       'opening_time' => $row->opens,
       'closing_time' => $row->closes,

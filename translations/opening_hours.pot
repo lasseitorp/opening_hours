@@ -149,6 +149,12 @@ msgstr ""
 msgid "Datum"
 msgstr ""
 
+msgid "Note"
+msgstr ""
+
+msgid "A short note shown under the date and time, e.g. \"Lunch only\""
+msgstr ""
+
 msgid "Alias"
 msgstr ""
 
