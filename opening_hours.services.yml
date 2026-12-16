@@ -18,3 +18,19 @@ services:
     class: Drupal\opening_hours\Cache\DayContext
     tags:
       - { name: cache.context }
+
+  opening_hours.today_response_subscriber:
+    class: Drupal\opening_hours\EventSubscriber\TodayResponseSubscriber
+    arguments:
+      - "@opening_hours.services"
+      - "@datetime.time"
+      - "@current_user"
+      - "@config.factory"
+    tags:
+      - { name: event_subscriber }
+
+  opening_hours.page_cache_deny_today:
+    class: Drupal\opening_hours\PageCache\DenyTodayResponse
+    public: false
+    tags:
+      - { name: page_cache_response_policy }

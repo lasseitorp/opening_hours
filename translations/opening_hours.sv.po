@@ -18,7 +18,7 @@ msgid "Opening Hours"
 msgstr "Öppettider"
 
 msgid "Exceptional opening hours"
-msgstr "Särskilda öppettider"
+msgstr "Avvikande öppettider"
 
 msgid "Schedules"
 msgstr "Schema"
@@ -30,7 +30,7 @@ msgid "Default"
 msgstr "Förval"
 
 msgid "Overrides"
-msgstr "Överskridanden"
+msgstr "Avvikande"
 
 msgid "Administer the opening hours."
 msgstr "Administrera öppettider."
@@ -74,7 +74,7 @@ msgid "Enter a short message to go with the regular opening hours."
 msgstr "Ange ett kort meddelande till de ordinarie öppettiderna."
 
 msgid "Enter a short message to go with the exceptional opening hours."
-msgstr "Ange ett kort meddelande till de särskilda öppettiderna."
+msgstr "Ange ett kort meddelande till de avvikande öppettiderna."
 
 # Today block
 msgid "Today's opening hours"
@@ -144,10 +144,16 @@ msgstr "Stängt"
 
 # ExceptionalOpeningHoursForm
 msgid "Add an exceptional date"
-msgstr "Lägg till ett överskridande datum"
+msgstr "Lägg till ett avvikande datum"
 
 msgid "Datum"
 msgstr "Datum"
+
+msgid "Note"
+msgstr "Anteckning"
+
+msgid "A short note shown under the date and time, e.g. \"Lunch only\""
+msgstr "En kort anteckning som visas under datum och tid, t.ex. \"Endast lunch\""
 
 msgid "Alias"
 msgstr "Alias"
@@ -163,7 +169,7 @@ msgid "Date"
 msgstr "Datum"
 
 msgid "No future exceptional dates found"
-msgstr "Inga framtida överskridande datum hittades"
+msgstr "Inga framtida avvikande datum hittades"
 
 msgid "Delete"
 msgstr "Ta bort"
@@ -173,7 +179,7 @@ msgid "Schedule details"
 msgstr "Schemauppgifter"
 
 msgid "Define the date range for this schedule. Exceptional dates within this range will still override these hours."
-msgstr "Ange datumintervallet för detta schema. Särskilda datum inom intervallet överskrider fortfarande dessa tider."
+msgstr "Ange datumintervallet för detta schema. Avvikande datum inom intervallet överskrider fortfarande dessa tider."
 
 msgid "Label (optional)"
 msgstr "Etikett (valfritt)"
@@ -263,11 +269,11 @@ msgstr "Öppet idag"
 
 # Help topic
 msgid "Creates blocks with opening hours by week or day or by Exceptional opening hours."
-msgstr "Skapar block med öppettider per vecka eller dag eller med särskilda öppettider."
+msgstr "Skapar block med öppettider per vecka eller dag eller med avvikande öppettider."
 
 # Module info (opening_hours.info.yml)
 msgid "Creates blocks with opening hours by week or day or exceptional."
-msgstr "Skapar block med öppettider per vecka eller dag eller särskilda."
+msgstr "Skapar block med öppettider per vecka eller dag eller avvikande."
 
 # Config schema (used in config UI)
 msgid "Opening hours settings"

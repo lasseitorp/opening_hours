@@ -9,6 +9,12 @@
 
 .opening-hours__list--flex .opening-hours__list-item {
   display: flex;
+  flex-wrap: wrap;
+}
+
+.opening-hours__list-item--note {
+  display: block;
+  flex-basis: 100%;
 }
 
 .opening-hours__list--colon .opening-hours__item--weekday::after {

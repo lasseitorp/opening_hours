@@ -56,6 +56,9 @@
             {% endif %}
           </span>
         {% endif %}
+        {% if item.note %}
+          <span class="opening-hours__list-item--note">{{ item.note }}</span>
+        {% endif %}
       </li>
     {% endfor %}
   </ul>
