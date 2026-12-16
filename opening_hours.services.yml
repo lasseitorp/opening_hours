@@ -25,6 +25,7 @@ services:
       - "@opening_hours.services"
       - "@datetime.time"
       - "@current_user"
+      - "@config.factory"
     tags:
       - { name: event_subscriber }
 

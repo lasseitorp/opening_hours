@@ -114,7 +114,7 @@ Blocks use appropriate cache tags (`config:opening_hours.settings`, `opening_hou
 The **Opening hours today** block loads its hours from `/opening-hours/today`. That response carries the same three tags, plus the `timezone` and `day` cache contexts. It expires at midnight, or at the previous day's closing time while those hours run past midnight.
 
 - **Dynamic Page Cache** stores it until it expires, or until hours are saved. The internal page cache skips this route, because it can't expire the entry on time on sites where the browser cache max age is off.
-- **Reverse proxies** (Varnish, CDNs) get `s-maxage` until it expires for anonymous users. Saving hours purges them if they are purged by cache tag.
+- **Reverse proxies** (Varnish, CDNs) get `s-maxage` until it expires for anonymous users, capped at the site's **Browser and proxy cache maximum age** (`0` means proxies don't cache it), plus `Vary: Cookie`. Saving hours purges them if they are purged by cache tag.
 - **Browsers** get `max-age=0` and an `ETag`, so they check on every request and get a `304 Not Modified` when nothing has changed.
 
 ### Theme hooks
