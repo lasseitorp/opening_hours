@@ -125,7 +125,7 @@ final class ExceptionalOpeningHoursForm extends FormBase {
     ];
 
     $this->database->merge('opening_hours_exceptional')
-      ->key(['date' => $date])
+      ->key('date', $date)
       ->insertFields(['date' => $date] + $fields)
       ->updateFields($fields)
       ->execute();
