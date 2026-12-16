@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\opening_hours\PageCache;
 
 use Drupal\Core\PageCache\ResponsePolicyInterface;
@@ -12,11 +14,11 @@ use Symfony\Component\HttpFoundation\Response;
  *
  * The page cache expires entries only by the Expires header, which core
  * replaces with a date in the past when the site's browser cache max age is
- * off. The entry would then never expire at midnight. It would also replay a
+ * off. The entry would then never expire. It would also replay a
  * stale s-maxage on later hits. Dynamic Page Cache stores the response
  * instead, and it honours max-age.
  */
-class DenyTodayResponse implements ResponsePolicyInterface {
+final class DenyTodayResponse implements ResponsePolicyInterface {
 
   /**
    * {@inheritdoc}

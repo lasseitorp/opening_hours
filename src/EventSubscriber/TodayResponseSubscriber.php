@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\opening_hours\EventSubscriber;
 
 use Drupal\Component\Datetime\TimeInterface;
@@ -18,18 +20,20 @@ use Symfony\Component\HttpKernel\KernelEvents;
  * runs after it so the endpoint always gets these headers:
  * - Browsers: max-age=0 and an ETag, so they revalidate on every request and
  *   get a 304 when nothing has changed. Browsers can't be purged.
- * - Shared caches such as Varnish or a CDN: s-maxage until midnight. Saving
- *   hours clears the response's cache tags, which purges them.
+ * - Shared caches such as Varnish or a CDN: s-maxage until the hours can
+ *   change, which is midnight, or the previous day's closing time while those
+ *   hours run past midnight. Saving hours clears the response's cache tags,
+ *   which purges them.
  *
  * Runs on every request, including Dynamic Page Cache hits, so s-maxage is
  * always counted from now.
  */
-class TodayResponseSubscriber implements EventSubscriberInterface {
+final class TodayResponseSubscriber implements EventSubscriberInterface {
 
   public function __construct(
-    protected OpeningHoursService $openingHoursService,
-    protected TimeInterface $time,
-    protected AccountInterface $currentUser,
+    private readonly OpeningHoursService $openingHoursService,
+    private readonly TimeInterface $time,
+    private readonly AccountInterface $currentUser,
   ) {}
 
   /**
@@ -53,7 +57,7 @@ class TodayResponseSubscriber implements EventSubscriberInterface {
       $cache_control = 'private, max-age=0, must-revalidate';
     }
     else {
-      $s_maxage = $this->openingHoursService->getMaxAgeUntilStartOfNextDay($this->time->getRequestTime());
+      $s_maxage = $this->openingHoursService->getCurrentHours($this->time->getRequestTime())['max_age'];
       $cache_control = 'public, max-age=0, s-maxage=' . $s_maxage . ', must-revalidate';
     }
     $response->headers->set('Cache-Control', $cache_control);

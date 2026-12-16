@@ -111,7 +111,11 @@ $times = $service->openingHoursTimeList();
 
 Blocks use appropriate cache tags (`config:opening_hours.settings`, `opening_hours_exceptional`, `opening_hours_schedule`). The **Regular opening hours** and **Exceptional opening hours** blocks also use the custom `day` cache context, which invalidates cached output once per calendar day.
 
-The **Opening hours today** block loads its hours from `/opening-hours/today`. That response carries the same three tags, so saving hours clears it from Drupal's page cache and from any reverse proxy that is purged by cache tag. Browsers check for changes on every request (`max-age=0`), and the page cache copy expires at midnight, or at the previous day's closing time while those hours run past midnight.
+The **Opening hours today** block loads its hours from `/opening-hours/today`. That response carries the same three tags, plus the `timezone` and `day` cache contexts. It expires at midnight, or at the previous day's closing time while those hours run past midnight.
+
+- **Dynamic Page Cache** stores it until it expires, or until hours are saved. The internal page cache skips this route, because it can't expire the entry on time on sites where the browser cache max age is off.
+- **Reverse proxies** (Varnish, CDNs) get `s-maxage` until it expires for anonymous users. Saving hours purges them if they are purged by cache tag.
+- **Browsers** get `max-age=0` and an `ETag`, so they check on every request and get a `304 Not Modified` when nothing has changed.
 
 ### Theme hooks
 
