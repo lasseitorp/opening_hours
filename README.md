@@ -152,3 +152,7 @@ Throughout the module, weekdays are indexed as:
 | 4     | Friday    |
 | 5     | Saturday  |
 | 6     | Sunday    |
+
+## License
+
+GPL-2.0-or-later, like Drupal itself. See [LICENSE.txt](LICENSE.txt) for the GPL version 2 text.
