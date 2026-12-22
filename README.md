@@ -3,7 +3,7 @@
 A Drupal module for managing and displaying business opening hours. Configure a default weekly schedule, define date-range schedules for seasonal periods, and set single-day overrides. Place the results on your site using three configurable blocks.
 
 **Package:** Emotion  
-**Version:** 2.0.0  
+**Version:** 2.1.3  
 **Drupal compatibility:** ^11.4 || ^12  
 **PHP:** 8.4 or later
 
