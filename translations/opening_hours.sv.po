@@ -146,6 +146,15 @@ msgstr "Stängt"
 msgid "Add an exceptional date"
 msgstr "Lägg till ett avvikande datum"
 
+msgid "Edit exceptional date"
+msgstr "Redigera avvikande datum"
+
+msgid "There is already an exceptional date on this day."
+msgstr "Det finns redan ett avvikande datum den här dagen."
+
+msgid "The exceptional date has been updated."
+msgstr "Det avvikande datumet har uppdaterats."
+
 msgid "Datum"
 msgstr "Datum"
 
@@ -167,6 +176,18 @@ msgstr "Spara"
 # ExceptionalOpeningHoursOverviewForm
 msgid "Date"
 msgstr "Datum"
+
+msgid "Operations"
+msgstr "Funktioner"
+
+msgid "Delete exceptional date"
+msgstr "Radera avvikande datum"
+
+msgid "Are you sure you want to delete the exceptional date @date?"
+msgstr "Är du säker på att du vill radera det avvikande datumet @date?"
+
+msgid "The exceptional date @date has been deleted."
+msgstr "Det avvikande datumet @date har raderats."
 
 msgid "No future exceptional dates found"
 msgstr "Inga framtida avvikande datum hittades"

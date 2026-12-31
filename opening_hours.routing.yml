@@ -22,6 +22,24 @@ opening_hours.exceptional:
   requirements:
     _permission: "administer opening hours"
 
+opening_hours.exceptional_edit:
+  path: "/admin/config/content/opening_hours/exceptional/{id}/edit"
+  defaults:
+    _form: '\Drupal\opening_hours\Form\ExceptionalOpeningHoursForm'
+    _title: "Edit exceptional date"
+  requirements:
+    _permission: "administer opening hours"
+    id: \d+
+
+opening_hours.exceptional_delete:
+  path: "/admin/config/content/opening_hours/exceptional/{id}/delete"
+  defaults:
+    _form: '\Drupal\opening_hours\Form\ExceptionalOpeningHoursDeleteForm'
+    _title: "Delete exceptional date"
+  requirements:
+    _permission: "administer opening hours"
+    id: \d+
+
 opening_hours.schedules:
   path: "/admin/config/content/opening_hours/schedules"
   defaults:
