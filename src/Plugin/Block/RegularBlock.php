@@ -123,7 +123,9 @@ final class RegularBlock extends BlockBase implements ContainerFactoryPluginInte
       $day_settings = $settings['day' . $day_idx] ?? [];
       $opens = $day_settings['day-' . $day_idx . '-opens'] ?? '09:00';
       $closes = $day_settings['day-' . $day_idx . '-closes'] ?? '17:00';
-      $open_hours = $opens . ' - ' . $closes;
+      $closed = (bool) ($day_settings['day-' . $day_idx . '-closed'] ?? FALSE);
+      // A closed day keeps its stored times, which must not affect grouping.
+      $open_hours = $closed ? 'closed' : $opens . ' - ' . $closes;
 
       if ($group_days && $open_hours === $previous_day_open_hours) {
         $items[array_key_last($items)]['day'] = $days[$previous_day_index] . ' - ' . $day_label;
@@ -136,7 +138,7 @@ final class RegularBlock extends BlockBase implements ContainerFactoryPluginInte
         'day' => (string) $day_label,
         'opening_time' => $opens,
         'closing_time' => $closes,
-        'closed' => $day_settings['day-' . $day_idx . '-closed'] ?? FALSE,
+        'closed' => $closed,
       ];
     }
 
