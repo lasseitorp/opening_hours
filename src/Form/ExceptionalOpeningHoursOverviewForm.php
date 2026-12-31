@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Drupal\opening_hours\Form;
 
+use Drupal\Component\Serialization\Json;
 use Drupal\Core\Cache\Cache;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
 
 /**
  * Exceptional opening hours overview form.
@@ -46,8 +48,29 @@ final class ExceptionalOpeningHoursOverviewForm extends FormBase {
         'opens' => $closed ? '-' : $row->opens,
         'closes' => $closed ? '-' : $row->closes,
         'closed' => $closed ? $closed_label : '-',
-        'alias' => $row->alias,
-        'note' => $row->note,
+        // Tableselect leaves out the cell of a NULL value, which shifts the row.
+        'alias' => $row->alias ?? '',
+        'note' => $row->note ?? '',
+        'operations' => [
+          'data' => [
+            '#type' => 'operations',
+            '#links' => [
+              'edit' => [
+                'title' => $this->t('Edit'),
+                'url' => Url::fromRoute('opening_hours.exceptional_edit', ['id' => $row->id]),
+              ],
+              'delete' => [
+                'title' => $this->t('Delete'),
+                'url' => Url::fromRoute('opening_hours.exceptional_delete', ['id' => $row->id]),
+                'attributes' => [
+                  'class' => ['use-ajax'],
+                  'data-dialog-type' => 'modal',
+                  'data-dialog-options' => Json::encode(['width' => 880]),
+                ],
+              ],
+            ],
+          ],
+        ],
       ];
     }
 
@@ -60,9 +83,11 @@ final class ExceptionalOpeningHoursOverviewForm extends FormBase {
         'closes' => $this->t('Closes'),
         'closed' => $closed_label,
         'note' => $this->t('Note'),
+        'operations' => $this->t('Operations'),
       ],
       '#options' => $options,
       '#empty' => $this->t('No future exceptional dates found'),
+      '#attached' => ['library' => ['core/drupal.dialog.ajax']],
     ];
 
     $form['submit'] = [

@@ -146,6 +146,15 @@ msgstr ""
 msgid "Add an exceptional date"
 msgstr ""
 
+msgid "Edit exceptional date"
+msgstr ""
+
+msgid "There is already an exceptional date on this day."
+msgstr ""
+
+msgid "The exceptional date has been updated."
+msgstr ""
+
 msgid "Datum"
 msgstr ""
 
@@ -166,6 +175,18 @@ msgstr ""
 
 # ExceptionalOpeningHoursOverviewForm
 msgid "Date"
+msgstr ""
+
+msgid "Operations"
+msgstr ""
+
+msgid "Delete exceptional date"
+msgstr ""
+
+msgid "Are you sure you want to delete the exceptional date @date?"
+msgstr ""
+
+msgid "The exceptional date @date has been deleted."
 msgstr ""
 
 msgid "No future exceptional dates found"
