@@ -27,7 +27,7 @@ msgid "Edit schedule"
 msgstr "Redigera schema"
 
 msgid "Default"
-msgstr "Förval"
+msgstr "Standard"
 
 msgid "Overrides"
 msgstr "Avvikande"
@@ -193,7 +193,7 @@ msgid "No future exceptional dates found"
 msgstr "Inga framtida avvikande datum hittades"
 
 msgid "Delete"
-msgstr "Ta bort"
+msgstr "Radera"
 
 # ScheduleOpeningHoursForm
 msgid "Schedule details"

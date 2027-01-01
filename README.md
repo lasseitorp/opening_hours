@@ -5,7 +5,8 @@ A Drupal module for managing and displaying business opening hours. Configure a 
 **Package:** Emotion  
 **Version:** 2.2.0  
 **Drupal compatibility:** ^11.4 || ^12  
-**PHP:** 8.4 or later
+**PHP:** 8.4 or later  
+**Requires:** [Config Ignore](https://www.drupal.org/project/config_ignore) ^3.4, which doesn't support Drupal 12 yet
 
 ## Features
 
@@ -138,6 +139,10 @@ Override these templates in your theme to customize markup. Base styles are prov
 ### Configuration
 
 Default settings are stored in `opening_hours.settings` (exportable via Configuration Management). Weekday keys use `day0` (Monday) through `day6` (Sunday).
+
+The hours are edited on the live site, so a config import never overwrites `opening_hours.settings`. The module tells Config Ignore this itself, so sites don't need to add it to their ignore list. Exports still include the settings. Keep `opening_hours.settings.yml` in the sync directory: an import without the file deletes the hours.
+
+A site that had the module without Config Ignore gets it enabled by `drush updatedb`. Export the configuration afterwards, or the next import stops when it tries to uninstall Config Ignore.
 
 ## Weekday index
 
