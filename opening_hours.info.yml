@@ -3,6 +3,8 @@ type: module
 description: "Creates blocks with opening hours by week or day or exceptional."
 core_version_requirement: ^11.4 || ^12
 php: 8.4
+dependencies:
+  - config_ignore:config_ignore
 package: "Emotion"
 configure: opening_hours.regular
 version: 2.2.0

@@ -191,3 +191,10 @@ function opening_hours_update_9003(): void {
     $schema->addField('opening_hours_exceptional', 'note', opening_hours_schema()['opening_hours_exceptional']['fields']['note']);
   }
 }
+
+/**
+ * Enables config_ignore, which keeps config imports from changing the hours.
+ */
+function opening_hours_update_9004(): void {
+  \Drupal::service('module_installer')->install(['config_ignore']);
+}
