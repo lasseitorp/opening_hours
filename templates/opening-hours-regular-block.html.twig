@@ -17,7 +17,7 @@
 * - hide_closing_time: TRUE if only displaying the opening time is wanted
 * - colon: TRUE if a colon after the week day is wanted
 * - spacer: TRUE if a spacer span is wanted
-* - message: An optional full HTML message
+* - message: An optional message, rendered with its text format
 */
 #}
 
@@ -68,7 +68,7 @@
   </ul>
   {% if message %}
     <div class="opening-hours__message">
-      {{ message|raw }}
+      {{ message }}
     </div>
   {% endif %}
 </div>

@@ -142,6 +142,8 @@ final class RegularBlock extends BlockBase implements ContainerFactoryPluginInte
       ];
     }
 
+    $body = $this->configuration['opening_hours_block_body'];
+
     return [
       '#theme' => 'opening_hours_regular_block',
       '#items' => $items,
@@ -149,7 +151,11 @@ final class RegularBlock extends BlockBase implements ContainerFactoryPluginInte
       '#spacer' => $this->configuration['opening_hours_add_spacer'],
       '#colon' => $this->configuration['opening_hours_add_colon'],
       '#group' => $this->configuration['opening_hours_group_days'],
-      '#message' => $this->configuration['opening_hours_block_body']['value'] ?? '',
+      '#message' => empty($body['value']) ? '' : [
+        '#type' => 'processed_text',
+        '#text' => $body['value'],
+        '#format' => $body['format'] ?? NULL,
+      ],
       '#attached' => [
         'library' => ['opening_hours/opening_hours_base_styles'],
       ],

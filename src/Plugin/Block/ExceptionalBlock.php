@@ -110,13 +110,19 @@ final class ExceptionalBlock extends BlockBase implements ContainerFactoryPlugin
       'closing_time' => $row->closes,
     ], $rows);
 
+    $body = $this->configuration['opening_hours_block_body'];
+
     return [
       '#theme' => 'opening_hours_exceptional_block',
       '#items' => $items,
       '#hide_closing_time' => $this->configuration['opening_hours_hide_closingtime'],
       '#spacer' => $this->configuration['opening_hours_add_spacer'],
       '#colon' => $this->configuration['opening_hours_add_colon'],
-      '#message' => $this->configuration['opening_hours_block_body']['value'] ?? '',
+      '#message' => empty($body['value']) ? '' : [
+        '#type' => 'processed_text',
+        '#text' => $body['value'],
+        '#format' => $body['format'] ?? NULL,
+      ],
       '#attached' => [
         'library' => ['opening_hours/opening_hours_base_styles'],
       ],
