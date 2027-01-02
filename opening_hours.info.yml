@@ -7,6 +7,6 @@ dependencies:
   - config_ignore:config_ignore
 package: "Emotion"
 configure: opening_hours.regular
-version: 2.3.0
+version: 2.3.1
 interface translation project: opening_hours
 "interface translation server pattern": modules/custom/opening_hours/translations/%project.%language.po

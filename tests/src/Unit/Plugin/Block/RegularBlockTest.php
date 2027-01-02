@@ -63,4 +63,41 @@ class RegularBlockTest extends UnitTestCase {
     ], $this->buildItems([5 => '17:00', 6 => '12:00']));
   }
 
+  /**
+   * @covers ::build
+   */
+  public function testMessageIsRenderedWithItsTextFormat(): void {
+    $body = ['value' => '<p>Welcome</p>', 'format' => 'basic_html'];
+    $this->assertSame([
+      '#type' => 'processed_text',
+      '#text' => '<p>Welcome</p>',
+      '#format' => 'basic_html',
+    ], $this->buildMessage(['opening_hours_block_body' => $body]));
+  }
+
+  /**
+   * @covers ::build
+   */
+  public function testEmptyMessageIsLeftOut(): void {
+    $this->assertSame('', $this->buildMessage([]));
+  }
+
+  /**
+   * Builds the block's message for a week without any stored hours.
+   *
+   * @param array<string, mixed> $configuration
+   *   The block's configuration.
+   */
+  protected function buildMessage(array $configuration): array|string {
+    $block = new RegularBlock(
+      $configuration,
+      'regular_block',
+      ['provider' => 'opening_hours', 'admin_label' => 'Regular opening hours'],
+      $this->getConfigFactoryStub(['opening_hours.settings' => ['settings' => []]]),
+      $this->createMock(OpeningHoursService::class),
+    );
+    $block->setStringTranslation($this->getStringTranslationStub());
+    return $block->build()['#message'];
+  }
+
 }
